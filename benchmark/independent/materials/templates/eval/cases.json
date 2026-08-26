@@ -1,0 +1,3 @@
+[
+  { "tool": "echo", "input": { "message": "hello world" }, "expected": "hello world" }
+]

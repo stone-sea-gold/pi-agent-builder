@@ -1,8 +1,42 @@
 # pi-agent-builder
 
+> **Status: demo** — 当前仓库为可运行 Demo 版本。
+
 一个元 agent skill：让零代码用户从零搭建出一个可运行的 Pi 扩展 agent。
 用户在自己熟悉的 agent（如 Claude Code）里唤起本 skill，经过「澄清 → 生成
 → 验证 → 迭代」，拿到一个能本地跑起来的 agent demo（TypeScript Pi 扩展）。
+
+## 安装方式
+
+### 方式一：手动部署（推荐）
+
+1. **克隆项目**：
+   ```bash
+   git clone https://github.com/stone-sea-gold/pi-agent-builder.git
+   cd pi-agent-builder
+   ```
+
+2. **复制到 skill 目录**：
+   - Windows: 将以下文件/文件夹复制到 `C:\Users\<你的用户名>\.claude\skills\pi-agent-builder\`
+   - macOS/Linux: 复制到 `~/.claude/skills/pi-agent-builder/`
+   
+   需要复制的内容：
+   - `SKILL.md`
+   - `references/`
+   - `templates/`
+   - `benchmark/tasks/`
+
+3. **重启 Claude Code**，然后输入 `/pi-agent-builder` 唤起。
+
+### 方式二：本地快速安装（开发者）
+
+如果你已经克隆了本项目，可以使用内置的安装脚本：
+
+```bash
+node scripts/install-skill.mjs                    # 安装到默认位置 ~/.claude/skills/
+node scripts/install-skill.mjs --to ~/my-skills   # 自定义安装目录
+node scripts/install-skill.mjs --force            # 覆盖已存在的安装
+```
 
 ## 快速开始（演示）
 1. 在本目录（skill）里用宿主 agent 发起：「帮我做一个计算器 agent」。
