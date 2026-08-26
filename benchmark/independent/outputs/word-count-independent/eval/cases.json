@@ -1,0 +1,5 @@
+[
+  { "tool": "count", "input": { "text": "hello world" }, "expected": "2", "match": "contains" },
+  { "tool": "count", "input": { "text": "" }, "expected": "0", "match": "contains" },
+  { "tool": "count", "input": { "text": "the quick brown fox jumps over the lazy dog" }, "expected": "9", "match": "contains" }
+]

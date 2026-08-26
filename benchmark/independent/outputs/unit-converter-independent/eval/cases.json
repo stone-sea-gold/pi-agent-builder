@@ -1,0 +1,4 @@
+[
+  { "tool": "convert", "input": { "value": 1, "from": "km", "to": "m" }, "expected": "1000" },
+  { "tool": "convert", "input": { "value": 100, "from": "cm", "to": "m" }, "expected": "1" }
+]

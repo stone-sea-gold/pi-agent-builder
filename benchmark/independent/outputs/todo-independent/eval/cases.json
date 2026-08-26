@@ -1,0 +1,17 @@
+[
+  {
+    "name": "add then list",
+    "steps": [
+      { "tool": "add_todo", "input": { "text": "买牛奶" } },
+      { "tool": "list_todos", "input": {} }
+    ],
+    "expected_contains": "买牛奶"
+  },
+  {
+    "name": "empty list",
+    "steps": [
+      { "tool": "list_todos", "input": {} }
+    ],
+    "expected": "(empty)"
+  }
+]

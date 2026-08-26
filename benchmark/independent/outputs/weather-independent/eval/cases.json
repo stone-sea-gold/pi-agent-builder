@@ -1,0 +1,5 @@
+[
+  { "tool": "get_weather", "input": { "city": "北京" }, "expected": "北京" },
+  { "tool": "get_weather", "input": { "city": "上海" }, "expected": "上海" },
+  { "tool": "get_weather", "input": { "city": "广州" }, "expected": "广州" }
+]

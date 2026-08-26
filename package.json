@@ -1,0 +1,27 @@
+{
+  "name": "pi-agent-builder",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Install the pi-agent-builder skill (a meta-agent that helps build runnable Pi extension agents) into Claude Code / agent skill directories.",
+  "bin": {
+    "pi-agent-builder": "scripts/install-skill.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "references/",
+    "templates/",
+    "benchmark/tasks/",
+    "scripts/"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "benchmark": "tsx benchmark/run-benchmark.ts"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "latest",
+    "@sinclair/typebox": "latest",
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
