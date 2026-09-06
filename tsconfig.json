@@ -6,7 +6,8 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["templates/**/*.ts", "benchmark/**/*.ts"]
+  "include": ["templates/**/*.ts", "benchmark/**/*.ts", "runtime/**/*.ts"]
 }
