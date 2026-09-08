@@ -35,6 +35,14 @@ over different tools — schemas differ per tool.
 - `Type.Object({ ... })` — required object of named params
 - Add `description` to every field; the model reads them to decide how to call.
 
+## Prompt shaping
+- `label` and `description` are the primary behavior-defining fields.
+- Optional `promptSnippet` adds a one-line snippet to the Available tools
+  section of the default system prompt.
+- Optional `promptGuidelines` adds guideline bullets when the tool is active.
+- There is no direct `systemPrompt` API on `ExtensionAPI`; advanced prompt
+  overrides belong in L4 (`before_agent_start`).
+
 ## ToolResult shape (return this from `execute`)
 ```ts
 { content: [{ type: "text", text: string }], details: undefined }

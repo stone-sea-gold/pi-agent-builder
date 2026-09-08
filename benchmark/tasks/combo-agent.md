@@ -1,0 +1,13 @@
+# combo-agent
+- 目标：做一个同时具备权限门禁、工具覆写和输入拦截的 agent。
+- 输入：用户输入可能包含密钥，并要求 agent 执行命令或读取文件。
+- 输出：
+  - 输入密钥被脱敏；
+  - 危险 bash 被阻止；
+  - 敏感文件读取被阻止；
+  - 普通操作正常完成。
+- 能力层：L4（组合）。
+- 参考：`references/capabilities/L4-events-interception.md`、`templates/extensions/safety.ts`、`overrides.ts`、`intercept.ts`。
+- 成功标准（eval）：
+  - 脱敏、权限判断、敏感路径判断三个核心函数均通过；
+  - 三个模块可同时注册不冲突。

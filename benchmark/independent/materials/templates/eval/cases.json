@@ -1,3 +1,4 @@
 [
-  { "tool": "echo", "input": { "message": "hello world" }, "expected": "hello world" }
+  { "tool": "echo", "input": { "message": "hello world" }, "expected": "hello world" },
+  { "tool": "echo", "input": { "message": "pi agent builder" }, "expected": "pi", "match": "contains" }
 ]

@@ -7,8 +7,8 @@
 //   pi-agent-builder --force    # overwrite an existing install
 //
 // The target layout is a STANDARD skill directory: a folder containing
-// SKILL.md (+ references/templates/benchmark). Any agent that reads SKILL.md
-// from its skill dir (Claude Code, Codex, ...) can then invoke the skill.
+// SKILL.md / PROTOCOL.md / AGENTS.md (+ references/templates/benchmark).
+// Any agent that reads the Markdown protocol from its skill dir can invoke it.
 //
 // Design note: the package files ARE the skill — we copy from the package root
 // to the target dir, so there is exactly one source of truth.
@@ -23,8 +23,8 @@ const PACKAGE_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SKILL_NAME = "pi-agent-builder";
 
 // Directories copied from the package root into the skill dir.
-const COPY_DIRS = ["references", "templates", "benchmark/tasks"];
-const COPY_FILES = ["SKILL.md"];
+const COPY_DIRS = ["references", "templates", "benchmark/tasks", "adapters"];
+const COPY_FILES = ["SKILL.md", "PROTOCOL.md", "AGENTS.md"];
 
 function parseArgs(argv) {
   const args = { to: null, force: false };
@@ -76,6 +76,9 @@ function main() {
 
   console.log(`[pi-agent-builder] Installed skill to: ${target}`);
   console.log(`[pi-agent-builder] SKILL.md: ${existsSync(join(target, "SKILL.md")) ? "OK" : "MISSING"}`);
+  console.log(`[pi-agent-builder] PROTOCOL.md: ${existsSync(join(target, "PROTOCOL.md")) ? "OK" : "MISSING"}`);
+  console.log(`[pi-agent-builder] AGENTS.md: ${existsSync(join(target, "AGENTS.md")) ? "OK" : "MISSING"}`);
+  console.log(`[pi-agent-builder] adapters/: ${existsSync(join(target, "adapters")) ? "OK" : "MISSING"}`);
   console.log(`[pi-agent-builder] references/: ${existsSync(join(target, "references")) ? "OK" : "MISSING"}`);
   console.log(`[pi-agent-builder] templates/: ${existsSync(join(target, "templates")) ? "OK" : "MISSING"}`);
   console.log(`[pi-agent-builder] benchmark/tasks/: ${existsSync(join(target, "benchmark/tasks")) ? "OK" : "MISSING"}`);

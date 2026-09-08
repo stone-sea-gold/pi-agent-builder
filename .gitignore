@@ -1,3 +1,5 @@
 node_modules/
 benchmark/outputs/
 benchmark/results.json
+.dsh/
+scripts/install-dsh-skills.sh
