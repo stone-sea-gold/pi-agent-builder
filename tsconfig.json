@@ -9,5 +9,10 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["templates/**/*.ts", "benchmark/**/*.ts", "runtime/**/*.ts"]
+  "include": [
+    "templates/**/*.ts",
+    "benchmark/**/*.ts",
+    "runtime/**/*.ts",
+    "docs/capability-matrix/**/*.ts"
+  ]
 }

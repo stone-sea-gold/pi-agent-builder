@@ -1,0 +1,11 @@
+# skill-agent
+- 目标：生成一个能在工作中发现、调用和创建 skill 的 agent。
+- 输入：用户要求 agent 查看/使用/创建一个 skill。
+- 输出：能列出已有 skill、读取并应用某个 skill，或在没有合适 skill 时创建新的 SKILL.md。
+- 能力层：L5（Skill 运行时能力）。
+- 参考：`references/capabilities/L5-advanced.md`、`runtime/src/capabilities/skills-core.ts`、`runtime/src/capabilities/skills.ts`。
+- 成功标准（eval）：
+  - `listSkills` 能发现已有 skill；
+  - `readSkill` 能读取指定 skill；
+  - `createSkill` 能在临时目录生成合法 `SKILL.md`；
+  - 重复或非法创建给出错误提示。

@@ -1,6 +1,14 @@
 export * from "./types.js";
 export { PluginRegistry } from "./registry.js";
+export { GeneratorRegistry } from "./generator/registry.js";
+export type { CapabilityGenerator, GenerateContext, GeneratedFile } from "./generator/types.js";
+export { writeGeneratedFiles, applyPartialUpdate } from "./generator/writer.js";
+export { subagentGenerator, mcpGenerator, skillsGenerator, sandboxGenerator, planModeGenerator } from "./generators/index.js";
 export { IsolationManager } from "./isolation/manager.js";
 export { createLocalProcessBackend } from "./isolation/backends/local-process.js";
+export { InstancePool } from "./concurrency/pool.js";
+export { IsolationSandbox, createIsolationSandbox } from "./capabilities/sandbox.js";
 export { createMCPCapability } from "./capabilities/mcp.js";
 export { createSubAgentCapability } from "./capabilities/subagent.js";
+export { createSkillsCapability } from "./capabilities/skills.js";
+export * from "./capabilities/skills-core.js";

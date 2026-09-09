@@ -1,69 +1,65 @@
-# 插件库按需接入指南
+# Runtime 生成器库接入指南（宿主侧）
 
-本文件指导生成 agent 时如何接入 `@pi-agent-builder/runtime` 插件库。
+本文件指导宿主 agent 如何使用 `@pi-agent-builder/runtime` 生成器库。
 
 ## 核心原则
 
-> **只接入用户明确需要的能力，不要默认激活全部插件。**
+> `@pi-agent-builder/runtime` 是**宿主侧构建工具库**，不进入生成物。
+> 生成 agent 必须是自包含的，不得 import `@pi-agent-builder/runtime`。
 
-插件库当前提供：
+## 可用的 Generator
 
-- `createMCPCapability`：MCP 工具接入
-- `createSubAgentCapability`：Sub-agent 委派
-- `IsolationManager` / `createLocalProcessBackend`：多 agent 隔离运行时（通常用于宿主侧，不放入单个生成 agent）
+| Generator | ID | 用途 |
+|---|---|---|
+| `subagentGenerator` | `capability.subagent` | 生成 `extensions/subagent.ts` |
+| `mcpGenerator` | `capability.mcp` | 生成 `extensions/mcp.ts` |
+| `skillsGenerator` | `capability.skills` | 生成 `extensions/skills-core.ts` + `extensions/skills.ts` |
+| `sandboxGenerator` | `capability.sandbox` | 生成 `extensions/sandbox.ts` |
+| `planModeGenerator` | `capability.plan-mode` | 生成 `extensions/plan-mode-core.ts` + `extensions/plan-mode.ts` |
 
-## 何时添加 runtime 依赖
+## 调用方式
 
-只有以下情况才在生成 agent 的 `package.json` 中添加：
-
-```json
-{
-  "dependencies": {
-    "@pi-agent-builder/runtime": "file:../../runtime"
-  }
-}
-```
-
-- 用户明确要求 MCP 接入；
-- 用户明确要求 Sub-agent；
-- 用户明确要求使用插件库中的其他能力。
-
-如果用户只需要普通工具/命令/UI，**不要添加该依赖**。
-
-## 如何接入 MCP
-
-在 `extensions/agent.ts` 中：
+宿主 agent（或构建脚本）直接 import runtime 并调用 generator：
 
 ```ts
-import { createMCPCapability } from "@pi-agent-builder/runtime";
+import {
+  GeneratorRegistry,
+  subagentGenerator,
+  mcpGenerator,
+  skillsGenerator,
+  writeGeneratedFiles,
+} from "@pi-agent-builder/runtime";
 
-export default async function (pi: ExtensionAPI) {
-  await createMCPCapability({
-    testMode: true,
-    servers: [
-      { name: "fs", command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem"] },
-    ],
-  }).activate({ pi, config: {} });
-}
+const registry = new GeneratorRegistry();
+registry.register(subagentGenerator);
+registry.register(mcpGenerator);
+registry.register(skillsGenerator);
+
+const files = await registry.generate("capability.mcp", {
+  agentName: "my-agent",
+  outputDir: "/path/to/generated",
+}, {
+  testMode: true,
+  servers: [],
+});
+
+writeGeneratedFiles("/path/to/generated", files);
 ```
 
-## 如何接入 Sub-agent
+## 修改已有 agent
 
-在 `extensions/agent.ts` 中：
+使用局部更新：
 
 ```ts
-import { createSubAgentCapability } from "@pi-agent-builder/runtime";
+import { applyPartialUpdate } from "@pi-agent-builder/runtime";
 
-export default async function (pi: ExtensionAPI) {
-  await createSubAgentCapability({
-    testMode: true,
-  }).activate({ pi, config: {} });
-}
+const result = applyPartialUpdate("/path/to/generated", files);
+// result.written = 有变化的文件
+// result.skipped = 未变化的文件
 ```
 
-## 不要做什么
+## 约束
 
-- 不要为了“预留扩展”而导入所有插件；
-- 不要在没有用户需求时激活 MCP、Sub-agent、Sandbox；
-- 不要把 `IsolationManager` 默认放进单个生成 agent，它是宿主侧多 agent 管理组件；
-- 如果后续加入更多插件，同样遵循“按需 import、按需 activate”的原则。
+- 生成物不得 import `@pi-agent-builder/runtime`；
+- 用户需要修改时，宿主 agent 重新调用对应 generator；
+- 不要把所有 generator 都默认执行，只执行用户需求对应的能力。

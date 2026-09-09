@@ -1,0 +1,11 @@
+# isolation-sandbox-agent
+- 目标：生成一个支持多个子 agent 并发运行且互不影响的 agent。
+- 输入：用户要求同时运行多个子 agent 完成任务。
+- 输出：多个子 agent 各自在独立进程/目录/Pi home 中运行，结果互不污染。
+- 能力层：L5（多实例隔离沙箱）。
+- 参考：`runtime/src/isolation/`、`runtime/src/concurrency/pool.ts`、`runtime/src/capabilities/sandbox.ts`。
+- 成功标准（eval）：
+  - `InstancePool` 遵守 maxParallel；
+  - `IsolationSandbox` 能并发运行多个隔离实例；
+  - 每个实例独立 cwd / piHome / env / logs；
+  - 一个实例退出不影响其他实例。

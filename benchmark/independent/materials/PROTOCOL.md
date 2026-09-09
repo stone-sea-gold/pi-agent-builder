@@ -51,13 +51,15 @@ pi
 - 工具 label / description / `promptSnippet` / `promptGuidelines`；
 - 可选斜杠命令（L2）；
 - 可选 L4/L5 模块；
-- 可选插件库接入：仅当用户明确需要 MCP / Sub-agent / 其他插件库能力时，才添加 `@pi-agent-builder/runtime` 依赖并按需 import 对应插件；禁止默认激活全部插件；
+- 可选宿主侧生成器：当用户需要 MCP / Sub-agent / Skills / Plan Mode / Sandbox 时，调用 `@pi-agent-builder/runtime` 的对应 generator，生成**自包含代码**到生成物中；
+- 生成物**不得 import `@pi-agent-builder/runtime`**，runtime 只作为宿主侧构建工具存在；
 - `README.md`；
 - `USER_MANUAL.md`（完整操作手册，必须覆盖所有工具和命令）；
 - `eval/cases.json` + `eval/run-eval.ts`。
 
-从 `templates/` 复制结构，然后填充 agent 特有部分。  
-不要发明 API，所有模式必须来自 `references/`。
+从 `templates/` 复制基础结构，然后填充 agent 特有部分。  
+对于 L5 能力，优先使用 runtime generator 产出代码，而不是手工复制模板。  
+不要发明 API，所有模式必须来自 `references/` 或 runtime generator。
 
 ### Phase 3 — 验证
 

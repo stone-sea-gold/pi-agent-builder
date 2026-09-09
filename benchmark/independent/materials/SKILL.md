@@ -49,17 +49,18 @@ Map the spec to:
   overrides are truly needed)
 - a slash command (optional, L2)
 - optional L4/L5 modules from `templates/extensions/`
-- optional plugin library wiring — ONLY if the user explicitly asked for MCP,
-  sub-agent, or another plugin library feature; add the
-  `@pi-agent-builder/runtime` dependency and import only the needed plugin.
-  Never activate all plugins by default.
+- optional host-side generator usage — when the user explicitly asks for MCP,
+  sub-agent, Skills, Plan Mode, or Sandbox, use the corresponding runtime
+  generator to produce self-contained code. NEVER add
+  `@pi-agent-builder/runtime` as a dependency of the generated agent.
 - README.md
 - USER_MANUAL.md — complete Chinese user manual covering all tools/commands
 - eval/cases.json + eval/run-eval.ts (supports exact/contains and multi-step
   stateful cases)
 
 Copy the structure from templates/ verbatim, then fill agent-specific parts
-(tools, prompt, cases, manual). NEVER invent API — copy patterns from references.
+(tools, prompt, cases, manual). For L5 capabilities prefer runtime generators
+over hand-copying templates. NEVER invent API — copy patterns from references.
 
 ## Phase 3 — Verify
 

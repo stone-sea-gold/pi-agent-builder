@@ -12,5 +12,9 @@
   "dependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
     "@sinclair/typebox": "0.34.52"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sandbox-runtime": "0.0.26",
+    "@modelcontextprotocol/sdk": "latest"
   }
 }

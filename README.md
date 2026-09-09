@@ -61,6 +61,7 @@ node scripts/install-skill.mjs --force            # 覆盖已存在的安装
 - `SKILL.md` — Claude Code 适配层（澄清/生成/验证/迭代）
 - `AGENTS.md` — 通用 agent 入口
 - `adapters/` — 多 agent 适配器
+- `docs/capability-matrix.md` — 常见 Agent 功能能力矩阵（YAML 源数据 + 自动生成）
 - `references/capabilities/` — Pi 扩展 API 能力分级库（L1-L3 完整，L4-L5 模式库/模板骨架已开始接入）
 - `templates/` — 生成物的骨架（纯工具 tools.ts + 注册 agent.ts + L4/L5 模块骨架 + eval + USER_MANUAL.md 操作手册）
 - `benchmark/` — 固定测评任务集 + 评分 harness
