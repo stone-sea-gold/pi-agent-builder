@@ -12,6 +12,19 @@ import {
   type MCPServerConfig,
 } from "./mcp-core";
 
+const clients = new Set<{ close(): Promise<void> }>();
+
+export async function closeMCPClients(): Promise<void> {
+  for (const client of clients) {
+    try {
+      await client.close();
+    } catch {
+      // ignore close errors
+    }
+  }
+  clients.clear();
+}
+
 export interface MCPOptions {
   configPath?: string;
   connectTimeoutMs?: number;
@@ -100,6 +113,7 @@ async function registerServer(
       name: "pi-generated-agent",
       version: "0.1.0",
     });
+    clients.add(client);
 
     const transport = await createTransport(server);
     await withTimeout(

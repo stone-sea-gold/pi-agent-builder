@@ -24,11 +24,13 @@
     "test:e2e:skills": "tsx --test benchmark/e2e/skills.test.ts",
     "benchmark": "tsx benchmark/run-benchmark.ts",
     "test:e2e:subagent": "tsx --test benchmark/e2e/subagent.test.ts",
-    "test:e2e:plan-mode": "tsx --test benchmark/e2e/plan-mode.test.ts"
+    "test:e2e:plan-mode": "tsx --test benchmark/e2e/plan-mode.test.ts",
+    "test:e2e:mcp-stdio": "tsx --test benchmark/e2e/mcp-stdio.test.ts"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
     "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/server-filesystem": "^2026.8.31",
     "@types/node": "26.2.0",
     "tsx": "4.23.12",
     "typebox": "1.3.7",
