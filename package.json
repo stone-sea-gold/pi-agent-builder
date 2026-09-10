@@ -25,7 +25,8 @@
     "benchmark": "tsx benchmark/run-benchmark.ts",
     "test:e2e:subagent": "tsx --test benchmark/e2e/subagent.test.ts",
     "test:e2e:plan-mode": "tsx --test benchmark/e2e/plan-mode.test.ts",
-    "test:e2e:mcp-stdio": "tsx --test benchmark/e2e/mcp-stdio.test.ts"
+    "test:e2e:mcp-stdio": "tsx --test benchmark/e2e/mcp-stdio.test.ts",
+    "test:e2e:mcp-http": "tsx --test benchmark/e2e/mcp-http.test.ts"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
