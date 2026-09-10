@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { AgentInstance, AgentInstanceConfig, IsolationBackend } from "../types.js";
+import type { AgentInstance, AgentInstanceConfig, IsolationBackend } from "./types.js";
 
 const DEFAULT_COMMAND = "pi";
 const DEFAULT_ARGS: string[] = [];
