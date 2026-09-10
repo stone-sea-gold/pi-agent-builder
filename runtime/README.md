@@ -25,6 +25,9 @@ const result = await runner.run({
 console.log(result.exitCode, result.stdout, result.stderr);
 ```
 
+- `exitCode: 124` means the subagent timed out.
+- `maxOutputBytes` applies to captured stdout; stderr is not truncated.
+
 `SubagentRunner` runs subagent processes in isolation, caps concurrency, applies timeouts, truncates output, and cleans up process trees.
 
 ## Generator Library
