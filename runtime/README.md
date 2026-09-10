@@ -1,17 +1,17 @@
-# @pi-agent-builder/runtime
+# runtime
 
-Open plugin library for pi-agent-builder.
+Host-side build library for pi-agent-builder. It is **not** a runtime dependency of generated agents.
 
 ## Features
 
-- Plugin registry
-- MCP and Sub-agent capability plugin skeletons
+- Generator library that emits self-contained code for generated agents
 - IsolationManager with local-process backend
+- InstancePool for bounded concurrent instances
 
-## Usage
+## Isolation
 
 ```ts
-import { IsolationManager, createLocalProcessBackend } from "@pi-agent-builder/runtime";
+import { IsolationManager, createLocalProcessBackend, InstancePool } from "./src/index.js";
 
 const manager = new IsolationManager();
 manager.registerBackend(createLocalProcessBackend());
@@ -27,40 +27,15 @@ console.log(agent.pid);
 await manager.destroyInstance(agent);
 ```
 
-## Plugin API
-
-See `src/types.ts`.
-
-## Capabilities
-
-- `createMCPCapability` — MCP tool access (testMode + real mode skeleton)
-- `createSubAgentCapability` — isolated sub-agent execution
-- `createSkillsCapability` — runtime skill discover/read/create
-- `IsolationSandbox` / `InstancePool` — run multiple isolated agents concurrently
-
-## Isolation Sandbox
-
-```ts
-import { createIsolationSandbox } from "@pi-agent-builder/runtime";
-
-const sandbox = createIsolationSandbox({ maxParallel: 4 });
-const instances = await sandbox.runAll(
-  [
-    { id: "a", cwd: "/tmp/a", piHome: "/tmp/a/.pi" },
-    { id: "b", cwd: "/tmp/b", piHome: "/tmp/b/.pi" },
-  ],
-  async (instance) => {
-    console.log(instance.pid);
-  },
-);
-```
+`IsolationManager` runs each generated agent in its own process with an independent
+cwd / Pi home, while `InstancePool` caps concurrency and queues the rest.
 
 ## Generator Library
 
-Runtime also provides host-side generators that emit self-contained code for generated agents.
+Runtime provides host-side generators that emit self-contained code for generated agents.
 
 ```ts
-import { GeneratorRegistry, mcpGenerator, writeGeneratedFiles } from "@pi-agent-builder/runtime";
+import { GeneratorRegistry, mcpGenerator, writeGeneratedFiles } from "./src/index.js";
 
 const registry = new GeneratorRegistry();
 registry.register(mcpGenerator);
@@ -73,4 +48,4 @@ const files = await registry.generate("capability.mcp", {
 writeGeneratedFiles("./out", files);
 ```
 
-Generated files do **not** import `@pi-agent-builder/runtime`.
+Generated files do **not** import the runtime package.

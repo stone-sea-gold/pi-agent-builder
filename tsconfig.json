@@ -11,6 +11,7 @@
   },
   "include": [
     "templates/**/*.ts",
+    "scripts/**/*.ts",
     "benchmark/**/*.ts",
     "runtime/**/*.ts",
     "docs/capability-matrix/**/*.ts"

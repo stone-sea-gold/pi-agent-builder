@@ -10,7 +10,6 @@ import {
   mcpGenerator,
   skillsGenerator,
   planModeGenerator,
-  sandboxGenerator,
 } from "../runtime/src/index.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -155,7 +154,6 @@ async function main() {
   registry.register(mcpGenerator);
   registry.register(skillsGenerator);
   registry.register(planModeGenerator);
-  registry.register(sandboxGenerator);
 
   const ctx = { agentName: "sample", outputDir: OUTPUT_ROOT };
   const specs: SampleSpec[] = [];
@@ -190,14 +188,6 @@ async function main() {
     files: await registry.generate("capability.plan-mode", ctx, {}),
     agentImports: ['{ registerPlanMode } from "./plan-mode"'],
     agentCalls: ['  registerPlanMode(pi, {});'],
-  });
-
-  specs.push({
-    id: "sandbox-agent",
-    description: "A sample agent with self-contained sandbox config support.",
-    files: await registry.generate("capability.sandbox", ctx, { enabled: false }),
-    agentImports: ['{ registerSandbox } from "./sandbox"'],
-    agentCalls: ['  registerSandbox(pi);'],
   });
 
   specs.push({
