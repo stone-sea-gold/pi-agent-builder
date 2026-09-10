@@ -20,31 +20,39 @@ test("all generators return files without runtime imports", async () => {
     const files = await gen.generate(ctx, { testMode: true });
     assert.ok(files.length > 0, `${gen.id} should produce files`);
     for (const file of files) {
-      assert.ok(!file.content.includes("from \"@pi-agent-builder/runtime\""), `${gen.id} output must not import runtime`);
-      assert.ok(!file.content.includes("require(\"@pi-agent-builder/runtime\")"), `${gen.id} output must not require runtime`);
+      assert.ok(
+        !file.content.includes('from "@pi-agent-builder/runtime"'),
+        `${gen.id} output must not import runtime`,
+      );
+      assert.ok(
+        !file.content.includes('require("@pi-agent-builder/runtime")'),
+        `${gen.id} output must not require runtime`,
+      );
     }
   }
 });
 
 test("subagent generator emits run_subagent", async () => {
   const files = await subagentGenerator.generate(ctx, { testMode: true });
-  assert.ok(files.some((f) => f.content.includes("run_subagent")));
+  const content = files.map((file) => file.content).join("\n");
+  assert.ok(content.includes("run_subagent"));
 });
 
-test("mcp generator emits mcp_echo", async () => {
+test("mcp generator emits mcp adapter and example", async () => {
   const files = await mcpGenerator.generate(ctx, { testMode: true });
-  assert.ok(files.some((f) => f.content.includes("mcp_echo")));
+  assert.ok(files.some((file) => file.path === "extensions/mcp.ts"));
+  assert.ok(files.some((file) => file.path === "mcp.example.json"));
 });
 
-test("skills generator emits skills-core and skills adapter", async () => {
+test("skills generator emits native skill template", async () => {
   const files = await skillsGenerator.generate(ctx, {});
-  assert.ok(files.some((f) => f.path === "extensions/skills-core.ts"));
-  assert.ok(files.some((f) => f.path === "extensions/skills.ts"));
+  assert.ok(files.some((file) => file.path === "skills/README.md"));
+  assert.ok(files.some((file) => file.path === "skills/_example/SKILL.md"));
 });
 
 test("plan-mode generator emits /plan and /todos", async () => {
   const files = await planModeGenerator.generate(ctx, {});
-  const content = files.map((f) => f.content).join("\n");
+  const content = files.map((file) => file.content).join("\n");
   assert.ok(content.includes("registerCommand"));
   assert.ok(content.includes("todos"));
 });
