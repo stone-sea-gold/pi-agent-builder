@@ -19,7 +19,8 @@ export interface AgentInstance {
   status: "created" | "running" | "stopped" | "failed";
   process?: ChildProcess;
   pid?: number;
-  logs: string[];
+  stdout: string[];
+  stderr: string[];
 }
 
 export interface IsolationBackend {

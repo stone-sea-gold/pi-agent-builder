@@ -38,7 +38,12 @@ function waitForExit(instance: AgentInstance, signal: AbortSignal): Promise<numb
 function truncate(text: string, maxBytes: number): { text: string; truncated: boolean } {
   const bytes = Buffer.byteLength(text, "utf-8");
   if (bytes <= maxBytes) return { text, truncated: false };
-  const sliced = text.slice(0, maxBytes);
+  let sliced = Buffer.from(text, "utf-8")
+    .subarray(0, maxBytes)
+    .toString("utf-8");
+  while (Buffer.byteLength(sliced, "utf-8") > maxBytes) {
+    sliced = sliced.slice(0, -1);
+  }
   return {
     text: `${sliced}\n\n[Output truncated at ${maxBytes} bytes]`,
     truncated: true,
@@ -72,14 +77,15 @@ export class SubagentRunner {
       const instance = await this.manager.createInstance("local-process", config);
       try {
         const exitCode = await waitForExit(instance, signal);
-        const merged = instance.logs.join("");
-        const result = truncate(merged, this.maxOutputBytes);
+        const stdoutText = instance.stdout.join("");
+        const stderrText = instance.stderr.join("");
+        const result = truncate(stdoutText, this.maxOutputBytes);
         return {
           id: instance.id,
           pid: instance.pid,
           exitCode,
           stdout: result.text,
-          stderr: "",
+          stderr: stderrText,
           truncated: result.truncated,
         };
       } finally {
@@ -89,6 +95,20 @@ export class SubagentRunner {
   }
 
   async runAll(configs: AgentInstanceConfig[]): Promise<SubagentRunResult[]> {
-    return Promise.all(configs.map((config) => this.run(config)));
+    const settled = await Promise.allSettled(
+      configs.map((config) => this.run(config)),
+    );
+    return settled.map((entry, index) =>
+      entry.status === "fulfilled"
+        ? entry.value
+        : {
+            id: configs[index].id,
+            pid: undefined,
+            exitCode: 1,
+            stdout: "",
+            stderr: String(entry.reason),
+            truncated: false,
+          },
+    );
   }
 }

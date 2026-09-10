@@ -10,6 +10,19 @@ function tempDir(): string {
   return mkdtempSync(join(tmpdir(), "pi-subagent-runner-"));
 }
 
+function assertProcessDead(pid: number | undefined): void {
+  assert.ok(pid, "pid should be defined");
+  try {
+    process.kill(pid, 0);
+    assert.fail(`process ${pid} is still alive`);
+  } catch (error: any) {
+    assert.ok(
+      error.code === "ESRCH" || error.code === "ENOENT",
+      `expected dead process, got ${error.code}`,
+    );
+  }
+}
+
 test("subagent runner runs a child process and captures output", async () => {
   const base = tempDir();
   try {
@@ -41,6 +54,30 @@ test("subagent runner kills a timed out child process", async () => {
       args: ["-e", "setInterval(() => {}, 1000)"],
     });
     assert.equal(result.exitCode, 124);
+    assertProcessDead(result.pid);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("subagent runner truncates multibyte output by bytes", async () => {
+  const base = tempDir();
+  try {
+    const runner = new SubagentRunner({
+      maxParallel: 1,
+      timeoutMs: 5000,
+      maxOutputBytes: 10,
+    });
+    const result = await runner.run({
+      id: "cjk",
+      cwd: base,
+      piHome: join(base, ".pi"),
+      command: process.execPath,
+      args: ["-e", "console.log('中文测试字符串')"],
+    });
+    assert.equal(result.truncated, true);
+    const payload = result.stdout.split("\n\n[Output truncated")[0];
+    assert.ok(Buffer.byteLength(payload, "utf-8") <= 10, "payload exceeds byte budget");
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
@@ -80,6 +117,36 @@ test("subagent runner runs multiple child processes", async () => {
       assert.equal(result.exitCode, 0);
       assert.ok(result.stdout.includes("multi-ok"));
     }
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("runAll preserves results when one subagent fails", async () => {
+  const base = tempDir();
+  try {
+    const runner = new SubagentRunner({ maxParallel: 2, timeoutMs: 5000 });
+    const results = await runner.runAll([
+      {
+        id: "bad",
+        cwd: base,
+        piHome: join(base, ".pi"),
+        command: "definitely-not-a-command-xyz",
+        args: [],
+      },
+      {
+        id: "good",
+        cwd: base,
+        piHome: join(base, ".pi"),
+        command: process.execPath,
+        args: ["-e", "console.log('good-ok')"],
+      },
+    ]);
+    assert.equal(results.length, 2);
+    const bad = results.find((result) => result.id === "bad")!;
+    const good = results.find((result) => result.id === "good")!;
+    assert.equal(bad.exitCode, 1);
+    assert.ok(good.stdout.includes("good-ok"));
   } finally {
     rmSync(base, { recursive: true, force: true });
   }

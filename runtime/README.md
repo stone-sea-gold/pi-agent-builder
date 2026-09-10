@@ -5,30 +5,27 @@ Host-side build library for pi-agent-builder. It is **not** a runtime dependency
 ## Features
 
 - Generator library that emits self-contained code for generated agents
-- IsolationManager with local-process backend
-- InstancePool for bounded concurrent instances
+- `SubagentRunner` for host-side subagent process/concurrency infrastructure
 
-## Isolation
+## SubagentRunner
 
 ```ts
-import { IsolationManager, createLocalProcessBackend, InstancePool } from "./src/index.js";
+import { SubagentRunner } from "./src/index.js";
 
-const manager = new IsolationManager();
-manager.registerBackend(createLocalProcessBackend());
+const runner = new SubagentRunner({ maxParallel: 4, timeoutMs: 10 * 60 * 1000, maxOutputBytes: 50 * 1024 });
 
-const agent = await manager.createInstance("local-process", {
+const result = await runner.run({
   id: "my-agent",
   cwd: "/tmp/my-agent",
   piHome: "/tmp/my-agent/.pi",
-  extensionPath: "/path/to/extensions/agent.ts",
+  command: "pi",
+  args: ["--mode", "json", "-p", "--no-session", "Task: ..."],
 });
 
-console.log(agent.pid);
-await manager.destroyInstance(agent);
+console.log(result.exitCode, result.stdout, result.stderr);
 ```
 
-`IsolationManager` runs each generated agent in its own process with an independent
-cwd / Pi home, while `InstancePool` caps concurrency and queues the rest.
+`SubagentRunner` runs subagent processes in isolation, caps concurrency, applies timeouts, truncates output, and cleans up process trees.
 
 ## Generator Library
 

@@ -7,12 +7,25 @@ const DEFAULT_COMMAND = "pi";
 const DEFAULT_ARGS: string[] = [];
 const KILL_TIMEOUT_MS = 2000;
 
+function killTree(child: ChildProcess, signal: NodeJS.Signals): void {
+  if (!child.pid) return;
+  if (process.platform !== "win32") {
+    try {
+      process.kill(-child.pid, signal);
+      return;
+    } catch {
+      // fall through to direct child kill
+    }
+  }
+  child.kill(signal);
+}
+
 async function stopProcess(child: ChildProcess): Promise<void> {
   if (!child.pid) return;
-  child.kill("SIGTERM");
+  killTree(child, "SIGTERM");
   await new Promise<void>((resolvePromise) => {
     const timer = setTimeout(() => {
-      child.kill("SIGKILL");
+      killTree(child, "SIGKILL");
       resolvePromise();
     }, KILL_TIMEOUT_MS);
     child.once("exit", () => {
@@ -39,6 +52,7 @@ export function createLocalProcessBackend(): IsolationBackend {
       const child = spawn(command, [...extensionArgs, ...args], {
         cwd,
         stdio: ["ignore", "pipe", "pipe"],
+        detached: process.platform !== "win32",
         env: {
           ...process.env,
           ...config.env,
@@ -46,9 +60,10 @@ export function createLocalProcessBackend(): IsolationBackend {
         },
       });
 
-      const logs: string[] = [];
-      child.stdout?.on("data", (chunk) => logs.push(String(chunk)));
-      child.stderr?.on("data", (chunk) => logs.push(String(chunk)));
+      const stdout: string[] = [];
+      const stderr: string[] = [];
+      child.stdout?.on("data", (chunk) => stdout.push(String(chunk)));
+      child.stderr?.on("data", (chunk) => stderr.push(String(chunk)));
 
       const instance: AgentInstance = {
         id: config.id,
@@ -58,8 +73,14 @@ export function createLocalProcessBackend(): IsolationBackend {
         status: "running",
         process: child,
         pid: child.pid,
-        logs,
+        stdout,
+        stderr,
       };
+
+      child.on("error", (error) => {
+        instance.status = "failed";
+        stderr.push(String(error.message || error));
+      });
 
       return instance;
     },
