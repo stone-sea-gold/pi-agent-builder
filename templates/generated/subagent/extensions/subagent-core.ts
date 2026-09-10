@@ -6,6 +6,7 @@ export interface AgentConfig {
   description: string;
   tools?: string[];
   model?: string;
+  provider?: string;
   systemPrompt: string;
   filePath: string;
 }
@@ -62,6 +63,7 @@ export function discoverAgents(agentsDir: string): AgentConfig[] {
       description: data.description,
       tools: tools && tools.length > 0 ? tools : undefined,
       model: data.model,
+      provider: data.provider || undefined,
       systemPrompt: body,
       filePath,
     });
@@ -119,6 +121,7 @@ export function buildSubagentArgs(
   promptPath?: string,
 ): string[] {
   const args = ["--mode", "json", "-p", "--no-session"];
+  if (agent.provider) args.push("--provider", agent.provider);
   if (agent.model) args.push("--model", agent.model);
   if (agent.tools && agent.tools.length > 0) {
     args.push("--tools", agent.tools.join(","));

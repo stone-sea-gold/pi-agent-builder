@@ -41,6 +41,7 @@ model: deepseek-v4-flash
 - `name`：必填，subagent 名称，用于 `run_subagent({ agent: "worker", ... })`
 - `description`：必填，一句话说明
 - `tools`：可选，逗号分隔；为空时使用 Pi 默认工具
+- `provider`：可选，例如 `deepseek`；当模型 ID 跨 provider 歧义时必须填写
 - `model`：可选，例如 `deepseek-v4-flash`；为空时使用当前 Pi 默认模型
 - frontmatter 之后的正文：作为 subagent 的 system prompt
 

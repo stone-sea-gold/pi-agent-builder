@@ -22,7 +22,8 @@
     "generate:capability-matrix": "tsx docs/capability-matrix/generate.ts",
     "test:modules": "tsx templates/eval/run-module-eval.ts",
     "test:e2e:skills": "tsx --test benchmark/e2e/skills.test.ts",
-    "benchmark": "tsx benchmark/run-benchmark.ts"
+    "benchmark": "tsx benchmark/run-benchmark.ts",
+    "test:e2e:subagent": "tsx --test benchmark/e2e/subagent.test.ts"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
