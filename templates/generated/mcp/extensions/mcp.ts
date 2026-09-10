@@ -55,6 +55,9 @@ async function createTransport(server: MCPServerConfig): Promise<any> {
     const { StdioClientTransport } = await import(
       "@modelcontextprotocol/sdk/client/stdio.js"
     );
+    if (!server.command) {
+      throw new Error(`MCP server ${server.name} requires command for stdio`);
+    }
     return new StdioClientTransport({
       command: server.command,
       args: server.args ?? [],
