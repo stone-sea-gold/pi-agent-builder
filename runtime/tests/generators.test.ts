@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { subagentGenerator } from "../src/generators/subagent.js";
 import { mcpGenerator } from "../src/generators/mcp.js";
 import { skillsGenerator } from "../src/generators/skills.js";
-import { sandboxGenerator } from "../src/generators/sandbox.js";
 import { planModeGenerator } from "../src/generators/plan-mode.js";
 import type { GenerateContext } from "../src/generator/types.js";
 
@@ -13,7 +12,6 @@ const allGenerators = [
   subagentGenerator,
   mcpGenerator,
   skillsGenerator,
-  sandboxGenerator,
   planModeGenerator,
 ];
 
