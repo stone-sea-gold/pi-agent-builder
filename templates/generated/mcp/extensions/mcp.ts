@@ -166,7 +166,12 @@ async function registerServer(
                   text: `MCP tool "${tool.name}" failed: ${String(error)}`,
                 },
               ],
-              details: { server: server.name, tool: tool.name },
+              details: {
+                server: server.name,
+                tool: tool.name,
+                truncated: false,
+                isError: true,
+              },
               isError: true,
             };
           }
