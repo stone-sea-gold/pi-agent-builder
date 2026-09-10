@@ -631,7 +631,7 @@ npm run test:modules
 Expected:
 
 - `check:manual` 输出 `PASS USER_MANUAL.md documents 1 tool(s) and 2 command(s).`
-- `test:modules` 输出 `12/12 passed`
+- `test:modules` 输出 `6/6 passed`
 
 - [ ] **Step 6: 运行类型检查**
 
@@ -743,7 +743,7 @@ Expected:
 
 - `npm run check` exit 0
 - `cd runtime && npm test` 全绿
-- `npm run test:modules` 12/12 passed
+- `npm run test:modules` 6/6 passed
 - `npm run check:manual` PASS
 - `npm run benchmark` compileRate 100%，evalRate 100%
 

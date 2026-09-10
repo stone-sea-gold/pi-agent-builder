@@ -18,7 +18,7 @@
   ],
   "scripts": {
     "check": "tsc --noEmit",
-    "check:manual": "node templates/scripts/check-manual.mjs",
+    "check:manual": "node templates/project/scripts/check-manual.mjs",
     "generate:capability-matrix": "tsx docs/capability-matrix/generate.ts",
     "test:modules": "tsx templates/eval/run-module-eval.ts",
     "benchmark": "tsx benchmark/run-benchmark.ts"

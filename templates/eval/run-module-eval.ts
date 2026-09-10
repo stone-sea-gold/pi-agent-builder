@@ -1,5 +1,5 @@
-// Deterministic eval for L4/L5 pure core modules.
-// Run with: npx tsx templates/eval/run-module-eval.ts
+// Deterministic eval for L4 core modules.
+// L5 core modules are tested under templates/generated/<capability> in their phases.
 
 import {
   isBlockedCommand,
@@ -8,13 +8,6 @@ import {
 } from "../extensions/safety-core";
 import { isSensitivePath } from "../extensions/overrides-core";
 import { maskSecrets } from "../extensions/intercept-core";
-import { normalizeSubAgentConfig } from "../extensions/subagent-core";
-import { normalizeMCPConfig } from "../extensions/mcp-core";
-import { normalizeSandboxConfig } from "../extensions/sandbox-core";
-import {
-  isBashCommandAllowed,
-  isToolDisabled,
-} from "../extensions/plan-mode-core";
 
 const permissionConfig: PermissionGateConfig = {
   blockPatterns: [/rm -rf/],
@@ -60,30 +53,6 @@ const tests: Test[] = [
   {
     name: "intercept: masks secrets",
     fn: () => !maskSecrets("sk-123456").includes("sk-123456"),
-  },
-  {
-    name: "subagent: normalizes testMode",
-    fn: () => normalizeSubAgentConfig({ testMode: true }).testMode === true,
-  },
-  {
-    name: "mcp: normalizes empty servers",
-    fn: () => normalizeMCPConfig({ servers: [] }).servers.length === 0,
-  },
-  {
-    name: "sandbox: defaults disabled",
-    fn: () => normalizeSandboxConfig({}).enabled === false,
-  },
-  {
-    name: "plan-mode: write disabled",
-    fn: () => isToolDisabled("write", new Set(["write"])),
-  },
-  {
-    name: "plan-mode: cat allowed",
-    fn: () => isBashCommandAllowed("cat a.txt", new Set(["cat"])),
-  },
-  {
-    name: "plan-mode: rm blocked",
-    fn: () => !isBashCommandAllowed("rm -rf /tmp/x", new Set(["cat"])),
   },
 ];
 
