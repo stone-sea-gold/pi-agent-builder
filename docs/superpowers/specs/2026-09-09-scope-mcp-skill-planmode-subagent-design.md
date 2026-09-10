@@ -933,7 +933,9 @@ pi --mode json -p --no-session \
 
 ### 10.6 隔离、并发、超时、截断
 
-- 每个子进程使用独立 `cwd` / `PI_CODING_AGENT_DIR`；
+- 每个子进程使用独立 `cwd`；
+- 默认不覆盖 `PI_CODING_AGENT_DIR`，继承父进程认证环境，避免丢失 API key；
+- 需要独立 Pi home 时，通过 `piHome` 显式传入；
 - 默认并发上限：4；
 - 默认超时：10 分钟；
 - 默认输出上限：50 KB；
@@ -1292,7 +1294,8 @@ model: deepseek-v4-flash
 - 参数数组传递，不拼接 shell 字符串；
 - 超时后 SIGTERM + SIGKILL；
 - 输出截断；
-- 不继承敏感环境变量（只传递必要变量 + `PI_CODING_AGENT_DIR`）。
+- 不主动注入敏感环境变量；默认继承父进程认证环境以确保模型可用；
+- 只有显式配置 `piHome` 时才覆盖 `PI_CODING_AGENT_DIR`。
 
 ---
 
