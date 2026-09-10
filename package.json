@@ -21,6 +21,7 @@
     "check:manual": "node templates/project/scripts/check-manual.mjs",
     "generate:capability-matrix": "tsx docs/capability-matrix/generate.ts",
     "test:modules": "tsx templates/eval/run-module-eval.ts",
+    "test:e2e:skills": "tsx --test benchmark/e2e/skills.test.ts",
     "benchmark": "tsx benchmark/run-benchmark.ts"
   },
   "devDependencies": {
