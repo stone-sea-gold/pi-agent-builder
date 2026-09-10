@@ -17,7 +17,7 @@ L5 覆盖 sub-agents、Skills、MCP、Plan Mode 与高级编排。
 
 Sub-agent 的核心是：把任务委派给独立 `pi` 子进程，隔离上下文。
 
-最终骨架：`templates/generated/subagent/`（Phase 2 创建，生成 `extensions/subagent.ts`）。
+最终骨架：`templates/generated/subagent/`（Phase 0 建目录，Phase 2 填充 `extensions/subagent.ts`）。
 
 ```ts
 import { registerSubAgent } from "./subagent";
@@ -47,7 +47,7 @@ backend）与 `InstancePool` 提供，生成物不依赖它们。
 2. 读取并应用某个 skill；
 3. 没有合适 skill 时创建新的 `SKILL.md`。
 
-最终骨架：`templates/generated/skills/`（Phase 1 创建，生成 `skills/` 目录）。
+最终骨架：`templates/generated/skills/`（Phase 0 建目录，Phase 1 填充 `skills/` 目录）。
 
 ```ts
 import { registerSkills } from "./skills";
@@ -76,7 +76,7 @@ registerSkills(pi, {
 
 MCP 接入的核心是：把 MCP server 暴露的工具转换为 Pi tools。
 
-最终骨架：`templates/generated/mcp/`（Phase 4 创建，生成 `extensions/mcp.ts`）。
+最终骨架：`templates/generated/mcp/`（Phase 0 建目录，Phase 4 填充 `extensions/mcp.ts`）。
 
 ```ts
 import { registerMCP } from "./mcp";
