@@ -74,7 +74,7 @@ E:\PyCharmprogram\pi everything\            ← repo root = skill root
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "latest",
-    "typebox": "latest",
+    "@sinclair/typebox": "latest",
     "@types/node": "latest",
     "tsx": "latest",
     "typescript": "latest"
@@ -151,7 +151,7 @@ event handlers.
 
 ## Essential imports
 ```ts
-import { Type } from "typebox";
+import { Type } from "@sinclair/typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 ```
 
@@ -182,7 +182,7 @@ LLM-callable tools via `registerTool`. This is the workhorse of any agent.
 ## Pattern: single tool
 
 ```ts
-import { Type } from "typebox";
+import { Type } from "@sinclair/typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
@@ -443,7 +443,7 @@ Expected: no errors (typechecks against root tsconfig).
 - [ ] **Step 1: Write `templates/extensions/agent.ts`**
 
 ```ts
-import { Type } from "typebox";
+import { Type } from "@sinclair/typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { tools } from "./tools";
 

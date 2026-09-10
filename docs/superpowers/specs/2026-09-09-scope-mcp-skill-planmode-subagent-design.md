@@ -550,7 +550,7 @@ export default function (pi: ExtensionAPI) {
 把所有生成物代码从：
 
 ```ts
-import { Type } from "typebox";
+import { Type } from "@sinclair/typebox";
 ```
 
 迁移为：
@@ -1304,7 +1304,7 @@ model: deepseek-v4-flash
 ### 15.1 通用
 
 - [ ] 生成物不 import `@pi-agent-builder/runtime`；
-- [ ] 生成物不 import `typebox`；
+- [ ] 生成物不 import `@sinclair/typebox`；
 - [ ] 生成物 `package.json` 声明 `typebox` peerDependency；
 - [ ] 生成物包含 `USER_MANUAL.md`；
 - [ ] 生成物包含 `eval/`；
@@ -1365,7 +1365,7 @@ model: deepseek-v4-flash
 1. 清理旧插件代码和 sandbox 代码；
 2. 重构 runtime 为 generator + Subagent 内部基础设施；
 3. 建立 `templates/project/` 和 `templates/generated/`；
-4. 完成 `typebox` → `typebox` 迁移；
+4. 完成 `@sinclair/typebox` → `typebox` 迁移；
 5. 实现 SK-Native；
 6. 实现 Subagent SA2-official-lite；
 7. 实现 Plan Mode PM-Official-lite；

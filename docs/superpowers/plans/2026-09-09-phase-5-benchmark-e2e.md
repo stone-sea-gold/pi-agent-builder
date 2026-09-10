@@ -661,6 +661,11 @@ for (const entry of readdirSync(OUTPUTS, { withFileTypes: true })) {
     ...(pkg.scripts ?? {}),
     "check:manual": "node scripts/check-manual.mjs",
   };
+  pkg.peerDependencies = {
+    "@earendil-works/pi-coding-agent": "*",
+    typebox: "*",
+    ...(pkg.peerDependencies ?? {}),
+  };
   writeFileSync(packagePath, `${JSON.stringify(pkg, null, 2)}\n`, "utf-8");
 
   mkdirSync(join(dir, "scripts"), { recursive: true });

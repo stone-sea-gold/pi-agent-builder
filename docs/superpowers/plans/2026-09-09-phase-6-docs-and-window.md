@@ -168,7 +168,7 @@ Expected: 无输出。
   - Subagent：复制 `templates/generated/subagent/`，生成 `agents/`；
   - Plan Mode：复制 `templates/generated/plan-mode/`。
 - 生成物不得 import `@pi-agent-builder/runtime`；
-- 生成物统一使用 `typebox`，不得使用 `typebox`。
+- 生成物统一使用 `typebox`，不得使用 `@sinclair/typebox`。
 ```
 
 - [ ] **Step 2: 加入官方优先原则**
@@ -230,7 +230,7 @@ git commit -m "docs(protocol): scope to four capabilities"
 - 生成物必须包含 `eval/`；
 - 生成物必须包含 `USER_MANUAL.md`；
 - 生成物不得 import `@pi-agent-builder/runtime`；
-- 生成物不得 import `typebox`，统一使用 `typebox`；
+- 生成物不得 import `@sinclair/typebox`，统一使用 `typebox`；
 - 修改工具/命令后必须同步更新 `USER_MANUAL.md`；
 - 优先使用 Pi 官方示例，不重复造轮子。
 ```
@@ -280,7 +280,7 @@ git commit -m "docs(agents): align with four capability scope"
 ## Guardrails
 - Never write code without a verified pattern; prefer Pi official examples.
 - Generated projects must be self-contained and must not import @pi-agent-builder/runtime.
-- Use typebox, never typebox.
+- Use typebox, never @sinclair/typebox.
 - Always include eval/ and USER_MANUAL.md.
 - Keep generated projects within L1-L3 plus the four approved capabilities:
   MCP, Skill, Plan Mode, Subagent.
@@ -380,7 +380,7 @@ npm run verify:templates
 ## 约束
 
 - 生成物不得 import `@pi-agent-builder/runtime`；
-- 生成物不得使用 `typebox`；
+- 生成物不得使用 `@sinclair/typebox`；
 - generator 与 `templates/generated/` 必须保持一致；
 - 只生成四个目标能力，不生成 sandbox。
 ```
@@ -466,7 +466,7 @@ git commit -m "docs: sync task progress with four capability scope"
 Run:
 
 ```bash
-grep -rn "sandboxGenerator\|createIsolationSandbox\|typebox\|PluginRegistry" \
+grep -rn "sandboxGenerator\|createIsolationSandbox\|@sinclair/typebox\|PluginRegistry" \
   PROTOCOL.md AGENTS.md SKILL.md README.md templates/GENERATOR_GUIDE.md \
   docs/capability-matrix.md 任务进程.md || true
 ```
@@ -505,4 +505,4 @@ git commit -m "chore: phase 6 verification fixes"
 - [ ] `templates/GENERATOR_GUIDE.md` 只描述 generator / 快照
 - [ ] 能力矩阵无 sandbox 独立能力
 - [ ] `任务进程.md` 同步
-- [ ] 文档中无 `typebox`、`PluginRegistry`、`sandboxGenerator` 旧引用
+- [ ] 文档中无 `@sinclair/typebox`、`PluginRegistry`、`sandboxGenerator` 旧引用
