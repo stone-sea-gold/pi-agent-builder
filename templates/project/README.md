@@ -35,12 +35,15 @@ tools and commands.
 npm run check:manual
 ```
 
-## Optional plugin library
+## Capabilities
 
-This project can optionally use `@pi-agent-builder/runtime` for advanced
-capabilities such as MCP or sub-agent delegation.
+This generated agent may include any of these capabilities, copied into the
+project during generation:
 
-- **Do not enable plugins unless the user explicitly asked for them.**
-- See `PLUGIN_GUIDE.md` for exact on-demand wiring steps.
-- If no advanced capability is needed, leave `package.json` unchanged and do
-  not import the runtime package.
+- MCP: `extensions/mcp.ts` + `mcp.json`
+- Native Skills: `skills/` + `pi.skills` in `package.json`
+- Subagent: `extensions/subagent.ts` + `agents/`
+- Plan Mode: `extensions/plan-mode.ts` + `extensions/plan-mode-core.ts`
+
+The generated agent must stay self-contained and must **not** import
+`@pi-agent-builder/runtime`.

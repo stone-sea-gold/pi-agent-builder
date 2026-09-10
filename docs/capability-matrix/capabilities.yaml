@@ -41,7 +41,7 @@ capabilities:
     description: 使用 registerTool + TypeBox schema 注册 LLM 可调用工具。
     piSupport: native
     currentStatus: done
-    modulePath: templates/extensions/agent.ts
+    modulePath: templates/project/extensions/agent.ts
     priority: P0
     benchmark: passing
     acceptanceCriteria:
@@ -55,7 +55,7 @@ capabilities:
     description: 一个 agent 内注册多个工具，每个工具独立 schema。
     piSupport: native
     currentStatus: done
-    modulePath: templates/extensions/tools.ts
+    modulePath: templates/project/extensions/tools.ts
     priority: P0
     benchmark: passing
     acceptanceCriteria:
@@ -81,7 +81,7 @@ capabilities:
     description: 注册用户可输入的斜杠命令。
     piSupport: native
     currentStatus: done
-    modulePath: templates/extensions/agent.ts
+    modulePath: templates/project/extensions/agent.ts
     priority: P0
     benchmark: passing
     acceptanceCriteria:
@@ -95,7 +95,7 @@ capabilities:
     description: 在扩展闭包中保存状态。
     piSupport: native
     currentStatus: done
-    modulePath: templates/extensions/tools.ts
+    modulePath: templates/project/extensions/tools.ts
     priority: P0
     benchmark: passing
     acceptanceCriteria:

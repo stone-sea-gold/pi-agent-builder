@@ -25,9 +25,9 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `command-basic` | **斜杠命令** | 注册用户可输入的斜杠命令。 | Pi 原生 | ✅ 完成 | `templates/extensions/agent.ts` | — | P0 | passing | - 能注册 /hello<br>- 能注册 /help |
-| `tool-basic` | **基础工具注册** | 使用 registerTool + TypeBox schema 注册 LLM 可调用工具。 | Pi 原生 | ✅ 完成 | `templates/extensions/agent.ts` | — | P0 | passing | - 生成物能注册至少一个工具<br>- tsc 编译通过<br>- eval 用例通过 |
-| `tool-multi` | **多工具注册** | 一个 agent 内注册多个工具，每个工具独立 schema。 | Pi 原生 | ✅ 完成 | `templates/extensions/tools.ts` | — | P0 | passing | - 能注册 2-5 个工具<br>- 各工具 schema 独立 |
+| `command-basic` | **斜杠命令** | 注册用户可输入的斜杠命令。 | Pi 原生 | ✅ 完成 | `templates/project/extensions/agent.ts` | — | P0 | passing | - 能注册 /hello<br>- 能注册 /help |
+| `tool-basic` | **基础工具注册** | 使用 registerTool + TypeBox schema 注册 LLM 可调用工具。 | Pi 原生 | ✅ 完成 | `templates/project/extensions/agent.ts` | — | P0 | passing | - 生成物能注册至少一个工具<br>- tsc 编译通过<br>- eval 用例通过 |
+| `tool-multi` | **多工具注册** | 一个 agent 内注册多个工具，每个工具独立 schema。 | Pi 原生 | ✅ 完成 | `templates/project/extensions/tools.ts` | — | P0 | passing | - 能注册 2-5 个工具<br>- 各工具 schema 独立 |
 | `tool-dynamic` | **动态工具注册** | 运行时按需注册/启用工具。 | Pi 官方示例 | 🔜 规划中 | `templates/generated/mcp/extensions/mcp.ts` | — | P2 | none | - 支持运行时注册工具<br>- 支持按命令启用/禁用 |
 
 ### 状态管理
@@ -36,7 +36,7 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `state-inmemory` | **会话内状态** | 在扩展闭包中保存状态。 | Pi 原生 | ✅ 完成 | `templates/extensions/tools.ts` | — | P0 | passing | - 有状态工具可共享状态<br>- 支持 reset |
+| `state-inmemory` | **会话内状态** | 在扩展闭包中保存状态。 | Pi 原生 | ✅ 完成 | `templates/project/extensions/tools.ts` | — | P0 | passing | - 有状态工具可共享状态<br>- 支持 reset |
 | `state-persist` | **状态持久化** | 通过 session entry / details 持久化状态。 | Pi 官方示例 | 🔜 规划中 | — | — | P2 | none | - 会话恢复后状态可重建 |
 
 ### 交互 UI
