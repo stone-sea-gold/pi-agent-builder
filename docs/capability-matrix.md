@@ -6,14 +6,14 @@
 
 ## 总览
 
-- 能力域：12
-- 子能力：38
+- 能力域：11
+- 子能力：36
 
 | 状态 | 数量 |
 |---|---|
 | ✅ 完成 | 4 |
-| 🟡 部分完成 | 14 |
-| 🧩 骨架 | 5 |
+| 🟡 部分完成 | 13 |
+| 🧩 骨架 | 4 |
 | ⬜ 未开始 | 0 |
 | 🔜 规划中 | 15 |
 
@@ -28,7 +28,7 @@
 | `command-basic` | **斜杠命令** | 注册用户可输入的斜杠命令。 | Pi 原生 | ✅ 完成 | `templates/extensions/agent.ts` | — | P0 | passing | - 能注册 /hello<br>- 能注册 /help |
 | `tool-basic` | **基础工具注册** | 使用 registerTool + TypeBox schema 注册 LLM 可调用工具。 | Pi 原生 | ✅ 完成 | `templates/extensions/agent.ts` | — | P0 | passing | - 生成物能注册至少一个工具<br>- tsc 编译通过<br>- eval 用例通过 |
 | `tool-multi` | **多工具注册** | 一个 agent 内注册多个工具，每个工具独立 schema。 | Pi 原生 | ✅ 完成 | `templates/extensions/tools.ts` | — | P0 | passing | - 能注册 2-5 个工具<br>- 各工具 schema 独立 |
-| `tool-dynamic` | **动态工具注册** | 运行时按需注册/启用工具。 | Pi 官方示例 | 🔜 规划中 | `runtime/src/capabilities/mcp.ts` | — | P2 | none | - 支持运行时注册工具<br>- 支持按命令启用/禁用 |
+| `tool-dynamic` | **动态工具注册** | 运行时按需注册/启用工具。 | Pi 官方示例 | 🔜 规划中 | `templates/generated/mcp/extensions/mcp.ts` | — | P2 | none | - 支持运行时注册工具<br>- 支持按命令启用/禁用 |
 
 ### 状态管理
 
@@ -76,9 +76,9 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `skill-create` | **运行时 skill 创建** | 当现有 skill 不满足需求时，创建新的 SKILL.md。 | 自研 | 🟡 部分完成 | `runtime/src/capabilities/skills.ts` | — | P1 | passing | - createSkill 能生成合法 SKILL.md<br>- 支持写入指定 skill 目录 |
-| `skill-discover` | **运行时 skill 发现** | 扫描项目/用户 skill 目录，列出可用 skill。 | Pi 官方示例 | 🟡 部分完成 | `runtime/src/capabilities/skills.ts` | — | P1 | passing | - listSkills 能发现已有 skill<br>- 支持项目/用户级目录 |
-| `skill-use` | **运行时 skill 调用/应用** | 读取指定 skill 的指令，并在当前任务中应用。 | Pi 官方示例 | 🟡 部分完成 | `runtime/src/capabilities/skills.ts` | — | P1 | passing | - read_skill 能读取内容<br>- use_skill 能把指令返回给模型 |
+| `skill-create` | **运行时 skill 创建** | 当现有 skill 不满足需求时，创建新的 SKILL.md。 | 自研 | 🟡 部分完成 | `templates/generated/skills/` | — | P1 | passing | - createSkill 能生成合法 SKILL.md<br>- 支持写入指定 skill 目录 |
+| `skill-discover` | **运行时 skill 发现** | 扫描项目/用户 skill 目录，列出可用 skill。 | Pi 官方示例 | 🟡 部分完成 | `templates/generated/skills/` | — | P1 | passing | - listSkills 能发现已有 skill<br>- 支持项目/用户级目录 |
+| `skill-use` | **运行时 skill 调用/应用** | 读取指定 skill 的指令，并在当前任务中应用。 | Pi 官方示例 | 🟡 部分完成 | `templates/generated/skills/` | — | P1 | passing | - read_skill 能读取内容<br>- use_skill 能把指令返回给模型 |
 
 ### MCP 接入
 
@@ -86,9 +86,9 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `mcp-stdio` | **MCP stdio server** | 通过 stdio 连接本地 MCP server。 | 第三方/扩展 | 🧩 骨架 | `runtime/src/capabilities/mcp.ts` | @modelcontextprotocol/sdk | P0 | passing | - 能连接本地 stdio server<br>- 能调用 MCP 工具 |
-| `mcp-dynamic-tools` | **MCP 动态工具发现** | 自动发现 MCP 工具并注册为 Pi tools。 | 第三方/扩展 | 🧩 骨架 | `runtime/src/capabilities/mcp.ts` | — | P1 | defined | - 能枚举 server 工具<br>- 能注册为 Pi tool |
-| `mcp-http` | **MCP HTTP/SSE server** | 通过 HTTP/SSE 连接远程 MCP server。 | 第三方/扩展 | 🔜 规划中 | `runtime/src/capabilities/mcp.ts` | @modelcontextprotocol/sdk | P2 | none | - 能连接远程 server<br>- 有超时与错误处理 |
+| `mcp-stdio` | **MCP stdio server** | 通过 stdio 连接本地 MCP server。 | 第三方/扩展 | 🧩 骨架 | `templates/generated/mcp/extensions/mcp.ts` | @modelcontextprotocol/sdk | P0 | passing | - 能连接本地 stdio server<br>- 能调用 MCP 工具 |
+| `mcp-dynamic-tools` | **MCP 动态工具发现** | 自动发现 MCP 工具并注册为 Pi tools。 | 第三方/扩展 | 🧩 骨架 | `templates/generated/mcp/extensions/mcp.ts` | — | P1 | defined | - 能枚举 server 工具<br>- 能注册为 Pi tool |
+| `mcp-http` | **MCP HTTP/SSE server** | 通过 HTTP/SSE 连接远程 MCP server。 | 第三方/扩展 | 🔜 规划中 | `templates/generated/mcp/extensions/mcp.ts` | @modelcontextprotocol/sdk | P2 | none | - 能连接远程 server<br>- 有超时与错误处理 |
 
 ### Sub-agents
 
@@ -96,19 +96,10 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `subagent-single` | **单子代理** | 把单个任务委派给一个子代理。 | Pi 官方示例 | 🧩 骨架 | `runtime/src/capabilities/subagent.ts` | — | P0 | passing | - testMode 返回固定结果<br>- 真实模式可 spawn pi 子进程 |
-| `subagent-chain` | **链式子代理** | 按顺序执行多个子代理，前一步结果传给后一步。 | Pi 官方示例 | 🔜 规划中 | `runtime/src/capabilities/subagent.ts` | — | P1 | none | - 支持 {previous} 占位<br>- 失败时停止 |
-| `subagent-parallel` | **并行子代理** | 同时运行多个子代理并汇总结果。 | Pi 官方示例 | 🔜 规划中 | `runtime/src/capabilities/subagent.ts` | — | P1 | none | - 支持并发上限<br>- 支持结果聚合 |
+| `subagent-single` | **单子代理** | 把单个任务委派给一个子代理。 | Pi 官方示例 | 🧩 骨架 | `templates/generated/subagent/extensions/subagent.ts` | — | P0 | passing | - testMode 返回固定结果<br>- 真实模式可 spawn pi 子进程 |
+| `subagent-chain` | **链式子代理** | 按顺序执行多个子代理，前一步结果传给后一步。 | Pi 官方示例 | 🔜 规划中 | `templates/generated/subagent/extensions/subagent.ts` | — | P1 | none | - 支持 {previous} 占位<br>- 失败时停止 |
+| `subagent-parallel` | **并行子代理** | 同时运行多个子代理并汇总结果。 | Pi 官方示例 | 🔜 规划中 | `templates/generated/subagent/extensions/subagent.ts` | — | P1 | none | - 支持并发上限<br>- 支持结果聚合 |
 | `subagent-agents` | **子代理定义文件** | 通过 agents/*.md 定义角色、工具和模型。 | Pi 官方示例 | 🔜 规划中 | — | — | P2 | none | - 能加载 agents 目录<br>- 能指定工具/模型 |
-
-### Sandbox / 多实例隔离
-
-多个子 agent 并发运行时互不影响；可选叠加 OS 命令沙箱。
-
-| ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
-|---|---|---|---|---|---|---|---|---|---|
-| `sandbox-multi-isolation` | **多实例隔离沙箱** | 多个子 agent 并发运行，独立进程/目录/Pi home，互不影响。 | 自研 | 🟡 部分完成 | `runtime/src/capabilities/sandbox.ts` | — | P0 | passing | - InstancePool 遵守 maxParallel<br>- 每个实例独立 cwd / piHome / env / logs<br>- 一个实例退出不影响其他实例 |
-| `sandbox-os` | **OS 命令沙箱（可选增强）** | 在隔离之上对单个子 agent 的 bash 做 OS 级限制。 | Pi 官方示例 | 🧩 骨架 | `templates/extensions/sandbox.ts` | @anthropic-ai/sandbox-runtime | P2 | none | - 支持 Linux/macOS<br>- 不支持平台优雅降级 |
 
 ### Plan Mode
 
@@ -116,8 +107,8 @@
 
 | ID | 能力 | 说明 | Pi 支持 | 状态 | 模块路径 | 依赖 | 优先级 | Benchmark | 验收标准 |
 |---|---|---|---|---|---|---|---|---|---|
-| `plan-readonly` | **只读限制** | 只读模式下禁用写工具并限制 bash。 | Pi 官方示例 | 🟡 部分完成 | `templates/extensions/plan-mode.ts` | — | P1 | passing | - write/edit 被禁用<br>- bash allowlist 生效 |
-| `plan-toggle` | **Plan Mode 开关** | 通过 /plan 切换只读模式。 | Pi 官方示例 | 🧩 骨架 | `templates/extensions/plan-mode.ts` | — | P1 | passing | - 能切换模式<br>- 状态在会话内保持 |
+| `plan-readonly` | **只读限制** | 只读模式下禁用写工具并限制 bash。 | Pi 官方示例 | 🟡 部分完成 | `templates/generated/plan-mode/extensions/plan-mode.ts` | — | P1 | passing | - write/edit 被禁用<br>- bash allowlist 生效 |
+| `plan-toggle` | **Plan Mode 开关** | 通过 /plan 切换只读模式。 | Pi 官方示例 | 🧩 骨架 | `templates/generated/plan-mode/extensions/plan-mode.ts` | — | P1 | passing | - 能切换模式<br>- 状态在会话内保持 |
 | `plan-steps` | **计划步骤跟踪** | 解析 Plan: 编号步骤并跟踪 [DONE:n]。 | Pi 官方示例 | 🔜 规划中 | — | — | P2 | none | - 能提取步骤<br>- 能显示进度 |
 
 ### 多 Agent 隔离

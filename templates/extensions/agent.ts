@@ -18,32 +18,28 @@ export default async function (pi: ExtensionAPI) {
   });
 
   // ============================================================================
-  // Plugin library integration (ON-DEMAND ONLY)
+  // Optional capability integration (ON-DEMAND ONLY)
   // ============================================================================
-  // Do NOT activate all plugins by default. Only wire the plugins the user
-  // explicitly asked for. For example:
+  // Generated agents must be self-contained and must NOT import
+  // @pi-agent-builder/runtime.
   //
   // 1. If the user needs MCP tools:
-  //    - Add this dependency to package.json:
-  //        "@pi-agent-builder/runtime": "file:../../runtime"
-  //    - Import and activate ONLY the MCP capability:
-  //        import { createMCPCapability } from "@pi-agent-builder/runtime";
-  //        await createMCPCapability({
-  //          testMode: true,
-  //          servers: [],
-  //        }).activate({ pi, config: {} });
+  //    - Copy templates/generated/mcp/extensions/mcp.ts and mcp-core.ts
+  //    - Copy mcp.example.json as mcp.json
+  //    - Call `await registerMCP(pi);`
   //
   // 2. If the user needs sub-agent delegation:
-  //    - Add the same runtime dependency if not already present.
-  //    - Import and activate ONLY the sub-agent capability:
-  //        import { createSubAgentCapability } from "@pi-agent-builder/runtime";
-  //        await createSubAgentCapability({
-  //          testMode: true,
-  //        }).activate({ pi, config: {} });
+  //    - Copy templates/generated/subagent/extensions/subagent.ts and subagent-core.ts
+  //    - Copy agents/ directory
+  //    - Call `registerSubAgent(pi);`
   //
-  // Never import or activate every plugin just because the runtime package is
-  // available. Unused plugins consume memory, registration time, and may add
-  // unwanted tools to the agent.
+  // 3. If the user needs plan mode:
+  //    - Copy templates/generated/plan-mode/extensions/plan-mode.ts and plan-mode-core.ts
+  //    - Call `registerPlanMode(pi);`
+  //
+  // 4. If the user needs native skills:
+  //    - Copy templates/generated/skills/skills/ to the project
+  //    - Merge "pi.skills": ["./skills"] into package.json
   // ============================================================================
 
   // Optional slash command to prove the agent is alive.

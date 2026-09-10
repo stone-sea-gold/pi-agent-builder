@@ -23,9 +23,6 @@ categories:
   - id: subagent
     name: Sub-agents
     description: 委派任务给隔离上下文的子代理。
-  - id: sandbox
-    name: Sandbox / 多实例隔离
-    description: 多个子 agent 并发运行时互不影响；可选叠加 OS 命令沙箱。
   - id: plan
     name: Plan Mode
     description: 只读规划、执行模式与步骤跟踪。
@@ -71,7 +68,7 @@ capabilities:
     description: 运行时按需注册/启用工具。
     piSupport: official-example
     currentStatus: planned
-    modulePath: runtime/src/capabilities/mcp.ts
+    modulePath: templates/generated/mcp/extensions/mcp.ts
     priority: P2
     benchmark: none
     acceptanceCriteria:
@@ -252,7 +249,7 @@ capabilities:
     description: 扫描项目/用户 skill 目录，列出可用 skill。
     piSupport: official-example
     currentStatus: partial
-    modulePath: runtime/src/capabilities/skills.ts
+    modulePath: templates/generated/skills/
     priority: P1
     benchmark: passing
     acceptanceCriteria:
@@ -265,7 +262,7 @@ capabilities:
     description: 读取指定 skill 的指令，并在当前任务中应用。
     piSupport: official-example
     currentStatus: partial
-    modulePath: runtime/src/capabilities/skills.ts
+    modulePath: templates/generated/skills/
     priority: P1
     benchmark: passing
     acceptanceCriteria:
@@ -278,7 +275,7 @@ capabilities:
     description: 当现有 skill 不满足需求时，创建新的 SKILL.md。
     piSupport: custom
     currentStatus: partial
-    modulePath: runtime/src/capabilities/skills.ts
+    modulePath: templates/generated/skills/
     priority: P1
     benchmark: passing
     acceptanceCriteria:
@@ -292,7 +289,7 @@ capabilities:
     description: 通过 stdio 连接本地 MCP server。
     piSupport: third-party
     currentStatus: skeleton
-    modulePath: runtime/src/capabilities/mcp.ts
+    modulePath: templates/generated/mcp/extensions/mcp.ts
     dependencies:
       - "@modelcontextprotocol/sdk"
     priority: P0
@@ -307,7 +304,7 @@ capabilities:
     description: 通过 HTTP/SSE 连接远程 MCP server。
     piSupport: third-party
     currentStatus: planned
-    modulePath: runtime/src/capabilities/mcp.ts
+    modulePath: templates/generated/mcp/extensions/mcp.ts
     dependencies:
       - "@modelcontextprotocol/sdk"
     priority: P2
@@ -322,7 +319,7 @@ capabilities:
     description: 自动发现 MCP 工具并注册为 Pi tools。
     piSupport: third-party
     currentStatus: skeleton
-    modulePath: runtime/src/capabilities/mcp.ts
+    modulePath: templates/generated/mcp/extensions/mcp.ts
     priority: P1
     benchmark: defined
     acceptanceCriteria:
@@ -336,7 +333,7 @@ capabilities:
     description: 把单个任务委派给一个子代理。
     piSupport: official-example
     currentStatus: skeleton
-    modulePath: runtime/src/capabilities/subagent.ts
+    modulePath: templates/generated/subagent/extensions/subagent.ts
     priority: P0
     benchmark: passing
     acceptanceCriteria:
@@ -349,7 +346,7 @@ capabilities:
     description: 同时运行多个子代理并汇总结果。
     piSupport: official-example
     currentStatus: planned
-    modulePath: runtime/src/capabilities/subagent.ts
+    modulePath: templates/generated/subagent/extensions/subagent.ts
     priority: P1
     benchmark: none
     acceptanceCriteria:
@@ -362,7 +359,7 @@ capabilities:
     description: 按顺序执行多个子代理，前一步结果传给后一步。
     piSupport: official-example
     currentStatus: planned
-    modulePath: runtime/src/capabilities/subagent.ts
+    modulePath: templates/generated/subagent/extensions/subagent.ts
     priority: P1
     benchmark: none
     acceptanceCriteria:
@@ -381,36 +378,6 @@ capabilities:
       - 能加载 agents 目录
       - 能指定工具/模型
 
-  # ---- sandbox ----
-  - id: sandbox-multi-isolation
-    category: sandbox
-    name: 多实例隔离沙箱
-    description: 多个子 agent 并发运行，独立进程/目录/Pi home，互不影响。
-    piSupport: custom
-    currentStatus: partial
-    modulePath: runtime/src/capabilities/sandbox.ts
-    priority: P0
-    benchmark: passing
-    acceptanceCriteria:
-      - InstancePool 遵守 maxParallel
-      - 每个实例独立 cwd / piHome / env / logs
-      - 一个实例退出不影响其他实例
-
-  - id: sandbox-os
-    category: sandbox
-    name: OS 命令沙箱（可选增强）
-    description: 在隔离之上对单个子 agent 的 bash 做 OS 级限制。
-    piSupport: official-example
-    currentStatus: skeleton
-    modulePath: templates/extensions/sandbox.ts
-    dependencies:
-      - "@anthropic-ai/sandbox-runtime"
-    priority: P2
-    benchmark: none
-    acceptanceCriteria:
-      - 支持 Linux/macOS
-      - 不支持平台优雅降级
-
   # ---- plan ----
   - id: plan-toggle
     category: plan
@@ -418,7 +385,7 @@ capabilities:
     description: 通过 /plan 切换只读模式。
     piSupport: official-example
     currentStatus: skeleton
-    modulePath: templates/extensions/plan-mode.ts
+    modulePath: templates/generated/plan-mode/extensions/plan-mode.ts
     priority: P1
     benchmark: passing
     acceptanceCriteria:
@@ -431,7 +398,7 @@ capabilities:
     description: 只读模式下禁用写工具并限制 bash。
     piSupport: official-example
     currentStatus: partial
-    modulePath: templates/extensions/plan-mode.ts
+    modulePath: templates/generated/plan-mode/extensions/plan-mode.ts
     priority: P1
     benchmark: passing
     acceptanceCriteria:

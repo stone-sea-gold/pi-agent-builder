@@ -4,10 +4,10 @@ L5 覆盖 sub-agents、Skills、MCP、Plan Mode 与高级编排。
 这些能力通常涉及外部进程、外部服务或复杂的注册逻辑，因此默认开启 TEST_MODE 或可选依赖。
 
 > 验证基准：`@earendil-works/pi-coding-agent@0.84.1`  
-> 所有模式应与 `templates/generated/{subagent,skills,mcp,plan-mode}/` 中的骨架保持一致。
+> 所有模式应与 `templates/generated/{subagent,skills,mcp,plan-mode}/` 中的骨架保持一致（对应实现阶段会创建这些文件）。
 
 > 架构说明：生成 agent 必须自包含，**不得 import 宿主侧 runtime 包**。  
-> 下面各 Pattern 的代码从 `templates/generated/<capability>/` 复制骨架文件到生成物的
+> 下面各 Pattern 的最终代码从 `templates/generated/<capability>/` 复制骨架文件到生成物的
 > `extensions/` 目录；`runtime/` 仅是宿主侧 generator 构建工具（生成器库 + IsolationManager /
 > InstancePool），不进入生成物。
 
@@ -17,14 +17,13 @@ L5 覆盖 sub-agents、Skills、MCP、Plan Mode 与高级编排。
 
 Sub-agent 的核心是：把任务委派给独立 `pi` 子进程，隔离上下文。
 
-骨架：`templates/generated/subagent/`（生成 `extensions/subagent.ts`）。
+最终骨架：`templates/generated/subagent/`（Phase 2 创建，生成 `extensions/subagent.ts`）。
 
 ```ts
 import { registerSubAgent } from "./subagent";
 
 registerSubAgent(pi, {
   testMode: false,
-  maxParallel: 4,
 });
 ```
 
@@ -48,7 +47,7 @@ backend）与 `InstancePool` 提供，生成物不依赖它们。
 2. 读取并应用某个 skill；
 3. 没有合适 skill 时创建新的 `SKILL.md`。
 
-骨架：`templates/generated/skills/`（生成 `extensions/skills-core.ts` + `extensions/skills.ts`）。
+最终骨架：`templates/generated/skills/`（Phase 1 创建，生成 `skills/` 目录）。
 
 ```ts
 import { registerSkills } from "./skills";
@@ -77,7 +76,7 @@ registerSkills(pi, {
 
 MCP 接入的核心是：把 MCP server 暴露的工具转换为 Pi tools。
 
-骨架：`templates/generated/mcp/`（生成 `extensions/mcp.ts`）。
+最终骨架：`templates/generated/mcp/`（Phase 4 创建，生成 `extensions/mcp.ts`）。
 
 ```ts
 import { registerMCP } from "./mcp";
