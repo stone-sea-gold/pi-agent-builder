@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -8,11 +14,27 @@ import {
   PiRpcClient,
 } from "./helpers/pi-rpc.js";
 
-test("pi discovers native skill from ./skills", async () => {
+test("pi discovers native skill via pi.skills fragment", async () => {
   const base = mkdtempSync(join(tmpdir(), "pi-skill-e2e-"));
   const project = join(base, "project");
   const piHome = join(base, "pi-home");
-  mkdirSync(join(project, "skills", "test-skill"), { recursive: true });
+  const customSkills = "custom-skills";
+  mkdirSync(join(project, customSkills, "test-skill"), { recursive: true });
+
+  const fragmentPath = join(
+    process.cwd(),
+    "templates",
+    "generated",
+    "skills",
+    "package.fragment.json",
+  );
+  const fragment = JSON.parse(readFileSync(fragmentPath, "utf-8")) as {
+    pi?: { skills?: string[] };
+  };
+  const skillDirs = fragment.pi?.skills ?? ["./skills"];
+  const adaptedSkillDirs = skillDirs.map((dir) =>
+    dir === "./skills" ? `./${customSkills}` : dir,
+  );
 
   writeFileSync(
     join(project, "package.json"),
@@ -22,7 +44,7 @@ test("pi discovers native skill from ./skills", async () => {
         version: "0.1.0",
         private: true,
         pi: {
-          skills: ["./skills"],
+          skills: adaptedSkillDirs,
         },
       },
       null,
@@ -32,7 +54,7 @@ test("pi discovers native skill from ./skills", async () => {
   );
 
   writeFileSync(
-    join(project, "skills", "test-skill", "SKILL.md"),
+    join(project, customSkills, "test-skill", "SKILL.md"),
     [
       "---",
       "name: test-skill",
@@ -55,13 +77,13 @@ test("pi discovers native skill from ./skills", async () => {
       `expected skill:test-skill in ${JSON.stringify(commands)}`,
     );
   } finally {
-      client?.close();
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      rmSync(base, {
-        recursive: true,
-        force: true,
-        maxRetries: 5,
-        retryDelay: 100,
-      });
+    client?.close();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    rmSync(base, {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 100,
+    });
   }
 });
