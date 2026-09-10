@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 删除 runtime 旧插件形态与沙箱代码，建立 Subagent 内部基础设施，重组 `templates/project/`，把全仓库从 `@sinclair/typebox` 迁移到 Pi 自带 `typebox`，并保持类型检查与 runtime 测试全绿。
+**Goal:** 删除 runtime 旧插件形态与沙箱代码，建立 Subagent 内部基础设施，重组 `templates/project/`，把全仓库从 `typebox` 迁移到 Pi 自带 `typebox`，并保持类型检查与 runtime 测试全绿。
 
 **Architecture:** runtime 收敛为宿主侧 generator 库 + Subagent 内部基础设施；`templates/project/` 成为生成物基础骨架；L4 可选模块保留在 `templates/extensions/`；所有 TypeScript 代码统一使用 `typebox`。
 
@@ -18,7 +18,7 @@
 
 - [ ] **Step 1: 修改根 `package.json`**
 
-把 `devDependencies` 中的 `@sinclair/typebox` 替换为：
+把 `devDependencies` 中的 `typebox` 替换为：
 
 ```json
 "typebox": "1.3.7",
@@ -26,7 +26,7 @@
 
 - [ ] **Step 2: 修改 `runtime/package.json`**
 
-把 `dependencies` 中的 `@sinclair/typebox` 替换为：
+把 `dependencies` 中的 `typebox` 替换为：
 
 ```json
 "typebox": "1.3.7",
@@ -70,15 +70,15 @@ git commit -m "chore: switch to pi-bundled typebox"
 ### Task 2: 全仓库迁移到 typebox
 
 **Files:**
-- Modify: 所有仍 import `@sinclair/typebox` 的 `.ts` 文件
-- Modify: 所有仍引用 `@sinclair/typebox` 的 `.md` 文档
+- Modify: 所有仍 import `typebox` 的 `.ts` 文件
+- Modify: 所有仍引用 `typebox` 的 `.md` 文档
 
 - [ ] **Step 1: 找出所有引用**
 
 Run:
 
 ```bash
-grep -rl --include="*.ts" "@sinclair/typebox" . | grep -v node_modules | sort
+grep -rl --include="*.ts" "typebox" . | grep -v node_modules | sort
 ```
 
 Expected: 列出 `references/`、`templates/`、`runtime/`、`benchmark/` 下的相关文件。
@@ -88,10 +88,10 @@ Expected: 列出 `references/`、`templates/`、`runtime/`、`benchmark/` 下的
 Run:
 
 ```bash
-grep -rl --include="*.ts" "@sinclair/typebox" . \
+grep -rl --include="*.ts" "typebox" . \
   | grep -v node_modules \
   | while IFS= read -r file; do
-      sed -i 's|@sinclair/typebox|typebox|g' "$file"
+      sed -i 's|typebox|typebox|g' "$file"
     done
 ```
 
@@ -100,9 +100,9 @@ grep -rl --include="*.ts" "@sinclair/typebox" . \
 Run:
 
 ```bash
-grep -rl "@sinclair/typebox" references templates docs SKILL.md PROTOCOL.md AGENTS.md README.md 2>/dev/null \
+grep -rl "typebox" references templates docs SKILL.md PROTOCOL.md AGENTS.md README.md 2>/dev/null \
   | while IFS= read -r file; do
-      sed -i 's|@sinclair/typebox|typebox|g' "$file"
+      sed -i 's|typebox|typebox|g' "$file"
     done
 ```
 
@@ -111,7 +111,7 @@ grep -rl "@sinclair/typebox" references templates docs SKILL.md PROTOCOL.md AGEN
 Run:
 
 ```bash
-grep -rn "@sinclair/typebox" . | grep -v node_modules || true
+grep -rn "typebox" . | grep -v node_modules || true
 ```
 
 Expected: 无输出。
@@ -752,7 +752,7 @@ Expected:
 Run:
 
 ```bash
-grep -rn --include="*.ts" "@sinclair/typebox" . | grep -v node_modules || true
+grep -rn --include="*.ts" "typebox" . | grep -v node_modules || true
 grep -rn "sandboxGenerator\|createIsolationSandbox\|PluginRegistry" runtime templates || true
 ```
 
@@ -775,7 +775,7 @@ git commit -m "chore: phase 0 verification fixes"
 - [ ] `runtime/src/index.ts` 只导出 generator 与 SubagentRunner
 - [ ] `templates/project/` 已建立
 - [ ] `templates/generated/` 骨架已建立
-- [ ] 全仓库无 `@sinclair/typebox` 引用
+- [ ] 全仓库无 `typebox` 引用
 - [ ] `npm run check` 通过
 - [ ] `cd runtime && npm test` 通过
 - [ ] `npm run test:modules` 通过

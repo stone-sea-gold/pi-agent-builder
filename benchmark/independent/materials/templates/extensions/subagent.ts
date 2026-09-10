@@ -1,7 +1,7 @@
 // L5 Pi adapter: sub-agent tool skeleton.
 // In testMode it returns deterministic results; real mode should spawn `pi`.
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
   normalizeSubAgentConfig,

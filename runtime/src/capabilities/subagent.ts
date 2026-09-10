@@ -1,7 +1,7 @@
 // Sub-agent capability: testMode returns deterministic results; real mode
 // spawns an isolated pi subprocess per task via IsolationSandbox.
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { PiAgentPlugin } from "../types.js";
 import type { AgentInstance } from "../isolation/types.js";

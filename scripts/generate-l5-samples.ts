@@ -68,7 +68,7 @@ export const tools: Record<string, (input: ToolInput) => Promise<ToolOutput> | T
 
   const imports = spec.agentImports.map((imp) => `import ${imp};`).join("\n");
   const calls = spec.agentCalls.join("\n");
-  const agent = `import { Type } from "@sinclair/typebox";
+  const agent = `import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { tools } from "./tools";
 ${imports}

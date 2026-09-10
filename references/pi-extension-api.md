@@ -43,7 +43,7 @@ async execute(toolCallId, params, signal, onUpdate, ctx) {
 
 ## Essential imports
 ```ts
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 ```
 

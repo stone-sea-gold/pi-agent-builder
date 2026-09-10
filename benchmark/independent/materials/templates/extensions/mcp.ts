@@ -2,7 +2,7 @@
 // testMode registers a deterministic mock tool; real mode should discover and
 // register tools from MCP servers.
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { normalizeMCPConfig, type MCPConfig } from "./mcp-core";
 

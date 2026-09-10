@@ -1,6 +1,6 @@
 // Pi adapter: lets a generated agent discover, read/use, and create skills at runtime.
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";

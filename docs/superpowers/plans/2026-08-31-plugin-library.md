@@ -62,7 +62,7 @@ runtime/
   },
   "dependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
-    "@sinclair/typebox": "0.34.52"
+    "typebox": "0.34.52"
   }
 }
 ```
@@ -632,7 +632,7 @@ Expected: FAIL, capability modules not found.
 - [ ] **Step 3: Implement `runtime/src/capabilities/mcp.ts`**
 
 ```ts
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { PiAgentPlugin } from "../types.js";
 
 export interface MCPCapabilityConfig {
@@ -672,7 +672,7 @@ export function createMCPCapability(config: MCPCapabilityConfig): PiAgentPlugin 
 - [ ] **Step 4: Implement `runtime/src/capabilities/subagent.ts`**
 
 ```ts
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { PiAgentPlugin } from "../types.js";
 
 export interface SubAgentCapabilityConfig {

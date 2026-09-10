@@ -86,7 +86,7 @@ export default function registerPermissionGate(
 通过注册同名工具覆盖内置工具，实现审计、访问控制、远程路由。
 
 ```ts
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 export default function registerReadOverride(pi: ExtensionAPI) {

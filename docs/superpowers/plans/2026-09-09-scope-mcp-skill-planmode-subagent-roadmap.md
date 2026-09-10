@@ -35,4 +35,4 @@
 - `npm run benchmark` 通过
 - `npm run test:e2e` 通过（真实 DeepSeek `deepseek-v4-flash`）
 - 生成物不 import `@pi-agent-builder/runtime`
-- 生成物不 import `@sinclair/typebox`
+- 生成物不 import `typebox`

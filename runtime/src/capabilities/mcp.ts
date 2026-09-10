@@ -1,7 +1,7 @@
 // MCP capability: testMode registers a deterministic mock tool; real mode
 // connects to MCP servers via @modelcontextprotocol/sdk (optional dependency).
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { PiAgentPlugin } from "../types.js";
 

@@ -1,7 +1,7 @@
 // L4 Pi adapter: demonstrates overriding a built-in tool with a guarded version.
 // This is a skeleton; replace the "would read" branch with the real implementation.
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { isSensitivePath } from "./overrides-core";
 

@@ -5,7 +5,7 @@ LLM-callable tools via `registerTool`. This is the workhorse of any agent.
 ## Pattern: single tool
 
 ```ts
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
