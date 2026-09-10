@@ -36,20 +36,19 @@ test("pi discovers native skill via pi.skills fragment", async () => {
     dir === "./skills" ? `./${customSkills}` : dir,
   );
 
+  const pkg = {
+    name: "skill-e2e",
+    version: "0.1.0",
+    private: true,
+    ...fragment,
+    pi: {
+      ...(fragment.pi ?? {}),
+      skills: adaptedSkillDirs,
+    },
+  };
   writeFileSync(
     join(project, "package.json"),
-    JSON.stringify(
-      {
-        name: "skill-e2e",
-        version: "0.1.0",
-        private: true,
-        pi: {
-          skills: adaptedSkillDirs,
-        },
-      },
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify(pkg, null, 2) + "\n",
     "utf-8",
   );
 
@@ -77,8 +76,7 @@ test("pi discovers native skill via pi.skills fragment", async () => {
       `expected skill:test-skill in ${JSON.stringify(commands)}`,
     );
   } finally {
-    client?.close();
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await client?.close();
     rmSync(base, {
       recursive: true,
       force: true,
