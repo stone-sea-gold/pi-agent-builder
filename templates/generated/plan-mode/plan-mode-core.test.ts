@@ -30,7 +30,7 @@ test("extractTodoItems extracts numbered plan steps", () => {
 });
 
 test("extractDoneSteps and markCompletedSteps track progress", () => {
-  const items = extractTodoItems("Plan:\n1. First\n2. Second");
+  const items = extractTodoItems("Plan:\n1. Inspect the parser\n2. Add validation logic");
   assert.deepEqual(extractDoneSteps("[DONE:1] [DONE:2]"), [1, 2]);
   const count = markCompletedSteps("[DONE:1]", items);
   assert.equal(count, 1);
