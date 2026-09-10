@@ -19,6 +19,7 @@ agents/
 name: worker
 description: General-purpose subagent with isolated context
 tools: read, grep, find, ls, bash
+provider: deepseek
 model: deepseek-v4-flash
 ---
 

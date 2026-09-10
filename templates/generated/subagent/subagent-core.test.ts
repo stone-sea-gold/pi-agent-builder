@@ -86,3 +86,26 @@ test("buildSubagentArgs uses official json mode", () => {
     "Task: do work",
   ]);
 });
+
+test("buildSubagentArgs includes provider when present", () => {
+  const args = buildSubagentArgs(
+    {
+      name: "worker",
+      description: "test",
+      provider: "deepseek",
+      model: "deepseek-v4-flash",
+      systemPrompt: "Body",
+      filePath: "/tmp/worker.md",
+    },
+    "do work",
+    "/tmp/prompt.md",
+  );
+  assert.deepEqual(args.slice(0, 6), [
+    "--mode",
+    "json",
+    "-p",
+    "--no-session",
+    "--provider",
+    "deepseek",
+  ]);
+});
