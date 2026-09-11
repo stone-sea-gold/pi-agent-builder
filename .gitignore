@@ -3,3 +3,5 @@ benchmark/outputs/
 benchmark/results.json
 .dsh/
 scripts/install-dsh-skills.sh
+
+docs/未实现功能.md
