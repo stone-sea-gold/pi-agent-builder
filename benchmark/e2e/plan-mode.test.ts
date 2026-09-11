@@ -90,3 +90,84 @@ test(
     }
   },
 );
+
+test("plan mode blocks dangerous bash and tracks DONE markers", async () => {
+  const commands = new Map<string, any>();
+  const handlers = new Map<string, any[]>();
+  let activeTools = ["read", "bash", "write", "edit"];
+  const notifications: string[] = [];
+  const pi = {
+    registerCommand(name: string, definition: any) {
+      commands.set(name, definition);
+    },
+    on(event: string, handler: any) {
+      handlers.set(event, [...(handlers.get(event) ?? []), handler]);
+    },
+    getActiveTools() {
+      return [...activeTools];
+    },
+    setActiveTools(tools: string[]) {
+      activeTools = [...tools];
+    },
+  } as any;
+
+  const { registerPlanMode } = await import(
+    "../../templates/generated/plan-mode/extensions/plan-mode.js"
+  );
+  registerPlanMode(pi);
+
+  const ctx = {
+    hasUI: true,
+    ui: {
+      notify(message: string) {
+        notifications.push(message);
+      },
+    },
+  } as any;
+
+  await commands.get("plan").handler([], ctx);
+  assert.ok(!activeTools.includes("write"));
+  assert.ok(!activeTools.includes("edit"));
+
+  const toolCall = handlers.get("tool_call")[0];
+  const blocked = await toolCall(
+    { toolName: "bash", input: { command: "rm -rf /tmp/x" } },
+    ctx,
+  );
+  assert.equal(blocked.block, true);
+
+  const allowed = await toolCall(
+    { toolName: "bash", input: { command: "cat README.md" } },
+    ctx,
+  );
+  assert.equal(allowed, undefined);
+
+  const messageEnd = handlers.get("message_end")[0];
+  await messageEnd(
+    {
+      message: {
+        role: "assistant",
+        content: "Plan:\n1. Inspect parser internals\n2. Add validation logic",
+      },
+    },
+    ctx,
+  );
+  await messageEnd(
+    {
+      message: {
+        role: "assistant",
+        content: "[DONE:1]",
+      },
+    },
+    ctx,
+  );
+  await commands.get("todos").handler([], ctx);
+  assert.ok(
+    notifications.some((message) => message.includes("[x] 1.")),
+    notifications.join("\n"),
+  );
+  assert.ok(
+    notifications.some((message) => message.includes("[ ] 2.")),
+    notifications.join("\n"),
+  );
+});

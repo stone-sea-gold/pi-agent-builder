@@ -55,6 +55,8 @@ const result = applyPartialUpdate("/path/to/generated", files);
 // result.skipped = 未变化的文件
 ```
 
+> 注意：模板化 generator 不再消费运行时的 `testMode` / `servers` 等 config；config 参数仅为保持 `CapabilityGenerator` 接口兼容而保留，实际产物以 `templates/generated/` 为准。
+
 ## 快照验证
 
 ```bash
