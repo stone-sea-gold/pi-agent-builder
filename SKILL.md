@@ -24,7 +24,7 @@ Phase 1 is complete.
 Ask up to 4 questions (one compact block):
 1. What should it do? (one sentence)
 2. What goes in, what comes out? (inputs / outputs)
-3. Does it need external tools or APIs? (weather, search, calculator, ...)
+3. Does it need external tools or APIs?
 4. What does "done" look like? (used to build the eval)
 
 Restate a 3-4 line spec and confirm before proceeding.
@@ -36,31 +36,26 @@ READ these references BEFORE writing any code:
 - references/capabilities/L1-core-tools.md  (required)
 - references/capabilities/L2-commands-state.md  (only if state/commands needed)
 - references/capabilities/L3-interactive-ui.md  (only if UI needed)
-- references/capabilities/L4-events-interception.md  (only if permissions/
-  interception/tool overrides are needed)
-- references/capabilities/L5-advanced.md  (only if sub-agents/MCP/sandbox/
-  plan mode are needed)
+- references/capabilities/L4-events-interception.md  (only if L4 needed)
+- references/capabilities/L5-advanced.md  (only for the four target capabilities)
 
 Map the spec to:
-- tools (L1) with TypeBox schemas — one tool per input/output pair or external call
+- tools (L1) with `typebox` schemas
 - tool labels, descriptions, and optional `promptSnippet` / `promptGuidelines`
-  to shape behavior (there is no direct `systemPrompt` registration in the
-  Pi extension API; use L4 `before_agent_start` only when advanced prompt
-  overrides are truly needed)
 - a slash command (optional, L2)
-- optional L4/L5 modules from `templates/extensions/`
-- optional host-side generator usage — when the user explicitly asks for MCP,
-  sub-agent, Skills, Plan Mode, or Sandbox, use the corresponding runtime
-  generator to produce self-contained code. NEVER add
-  `@pi-agent-builder/runtime` as a dependency of the generated agent.
+- optional capability templates:
+  - MCP: copy `templates/generated/mcp/`
+  - Skill: copy `templates/generated/skills/` and merge `pi.skills`
+  - Subagent: copy `templates/generated/subagent/`
+  - Plan Mode: copy `templates/generated/plan-mode/`
 - README.md
 - USER_MANUAL.md — complete Chinese user manual covering all tools/commands
-- eval/cases.json + eval/run-eval.ts (supports exact/contains and multi-step
-  stateful cases)
+- eval/cases.json + eval/run-eval.ts
 
-Copy the structure from templates/ verbatim, then fill agent-specific parts
-(tools, prompt, cases, manual). For L5 capabilities prefer runtime generators
-over hand-copying templates. NEVER invent API — copy patterns from references.
+Copy the base structure from `templates/project/`, then fill agent-specific
+parts. For the four capabilities prefer the final self-contained code in
+`templates/generated/`. NEVER import `@pi-agent-builder/runtime` in generated
+projects. NEVER use `@sinclair/typebox`; use `typebox`.
 
 ## Phase 3 — Verify
 
@@ -75,7 +70,7 @@ Before handing over:
 
 When the user says "I want it to do Y instead":
 1. Diagnose which layer changed: prompt (L1) / tool schema (L1) / new tool
-   (L1-L2) / UI (L3) / L4-L5 module
+   (L1-L2) / UI (L3) / capability module
 2. Make the MINIMAL change to the relevant file
 3. Update `USER_MANUAL.md` to reflect the change
 4. Re-run eval and `npm run check:manual`
@@ -84,8 +79,9 @@ When the user says "I want it to do Y instead":
 Never regenerate the whole project for a small change. Prefer minimal diffs.
 
 ## Guardrails
-- Never write code without a verified pattern; read the reference first.
-- Keep generated projects within L1-L3 (tools, state, commands, UI). Advanced
-  (sub-agents, MCP, sandbox) is out of scope — point to L5-advanced.md.
-- Always include eval/ so the user gets a concrete "passes" signal.
-- Always include `USER_MANUAL.md` and keep it in sync with tools/commands.
+- Never write code without a verified pattern; prefer Pi official examples.
+- Generated projects must be self-contained and must not import `@pi-agent-builder/runtime`.
+- Use `typebox`, never `@sinclair/typebox`.
+- Always include `eval/` and `USER_MANUAL.md`.
+- Only the four target capabilities are in scope: MCP, Native Skills, Subagent, Plan Mode.
+- Do not generate OS sandbox code.

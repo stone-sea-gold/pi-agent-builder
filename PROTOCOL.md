@@ -2,7 +2,7 @@
 
 > 本文件是 `pi-agent-builder` 的 Agent 无关核心协议。  
 > 无论你使用 Claude Code、Codex、Cursor、Copilot 还是其他编程 agent，都可以按本文档执行。  
-> 如果你使用的是 Claude Code，也可以直接使用 `SKILL.md`，它的内容与本协议一致。
+> 如果你使用的是 Claude Code，也可以直接使用 `SKILL.md`。
 
 ---
 
@@ -43,23 +43,31 @@ pi
 - 需要命令/状态时读 `L2-commands-state.md`
 - 需要 UI 时读 `L3-interactive-ui.md`
 - 需要安全/拦截/覆写时读 `L4-events-interception.md`
-- 需要 sub-agents / MCP / sandbox / plan mode 时读 `L5-advanced.md`
+- 需要四项目标能力时读 `L5-advanced.md`
 
 将 spec 映射为：
 
-- 工具（L1），使用 TypeBox schema；
+- 基础工具（L1），使用 Pi 自带 `typebox` schema；
 - 工具 label / description / `promptSnippet` / `promptGuidelines`；
 - 可选斜杠命令（L2）；
-- 可选 L4/L5 模块；
-- 可选宿主侧生成器：当用户需要 MCP / Sub-agent / Skills / Plan Mode / Sandbox 时，调用 `@pi-agent-builder/runtime` 的对应 generator，生成**自包含代码**到生成物中；
-- 生成物**不得 import `@pi-agent-builder/runtime`**，runtime 只作为宿主侧构建工具存在；
+- 可选能力（按用户需求）：
+  - MCP：复制 `templates/generated/mcp/`，生成 `mcp.json`；
+  - Skill：复制 `templates/generated/skills/`，合并 `pi.skills`；
+  - Subagent：复制 `templates/generated/subagent/`，生成 `agents/`；
+  - Plan Mode：复制 `templates/generated/plan-mode/`；
 - `README.md`；
 - `USER_MANUAL.md`（完整操作手册，必须覆盖所有工具和命令）；
 - `eval/cases.json` + `eval/run-eval.ts`。
 
-从 `templates/` 复制基础结构，然后填充 agent 特有部分。  
-对于 L5 能力，优先使用 runtime generator 产出代码，而不是手工复制模板。  
-不要发明 API，所有模式必须来自 `references/` 或 runtime generator。
+从 `templates/project/` 复制基础结构，然后填充 agent 特有部分。  
+对于四项目标能力，优先使用 `templates/generated/` 中的最终自包含代码，不要手工修改 runtime。  
+生成物不得 import `@pi-agent-builder/runtime`，不得使用 `@sinclair/typebox`。
+
+不要发明 API，所有模式必须来自：
+
+- `references/`
+- Pi 官方文档 / 官方示例
+- `templates/generated/`
 
 ### Phase 3 — 验证
 
@@ -75,7 +83,7 @@ pi
 
 用户提出修改时：
 
-1. 判断是 prompt、工具 schema、新工具、UI、权限、子代理还是编排变化；
+1. 判断是 prompt、工具 schema、新工具、UI、能力模块还是编排变化；
 2. 只修改相关文件；
 3. 同步更新 `USER_MANUAL.md`；
 4. 重新运行 eval 和 `npm run check:manual`；
@@ -88,13 +96,15 @@ pi
 ## 通用守则
 
 - 永远先读参考，再写代码；
-- 生成的 agent 默认控制在 L1-L3；L4-L5 仅在需求明确时加入；
+- 如果 Pi 官方包、官方文档或官方示例已经提供同类能力，优先参考、裁剪或复用官方实现；
+- 生成物默认控制在基础 L1-L2；四项目标能力仅在需求明确时加入；
 - 始终包含 `eval/`，给用户一个明确的“通过/失败”信号；
 - 始终包含 `USER_MANUAL.md`，并确保与工具/命令保持同步；
 - 模块保持“纯逻辑 + Pi 注册层”分离；
 - 所有外部调用要有超时、并发限制和输出截断；
 - 所有 UI 操作必须判断 `ctx.hasUI`；
-- 不要绑定到某个特定宿主 agent 的私有能力。
+- 不要绑定到某个特定宿主 agent 的私有能力；
+- 不要生成 OS 沙箱代码。
 
 ---
 

@@ -9,12 +9,12 @@
 
 ## 可用的 Generator
 
-| Generator | ID | 用途 |
+| Generator | ID | 输出 |
 |---|---|---|
-| `subagentGenerator` | `capability.subagent` | 生成 `extensions/subagent.ts` |
-| `mcpGenerator` | `capability.mcp` | 生成 `extensions/mcp.ts` |
-| `skillsGenerator` | `capability.skills` | 生成 `extensions/skills-core.ts` + `extensions/skills.ts` |
-| `planModeGenerator` | `capability.plan-mode` | 生成 `extensions/plan-mode-core.ts` + `extensions/plan-mode.ts` |
+| `subagentGenerator` | `capability.subagent` | `extensions/subagent.ts`、`extensions/subagent-core.ts`、`agents/` |
+| `mcpGenerator` | `capability.mcp` | `extensions/mcp.ts`、`extensions/mcp-core.ts`、`mcp.example.json` |
+| `skillsGenerator` | `capability.skills` | `skills/README.md`、`skills/_example/SKILL.md` |
+| `planModeGenerator` | `capability.plan-mode` | `extensions/plan-mode.ts`、`extensions/plan-mode-core.ts` |
 
 ## 调用方式
 
@@ -28,7 +28,7 @@ import {
   mcpGenerator,
   skillsGenerator,
   writeGeneratedFiles,
-} from "<host-runtime-package>";
+} from "@pi-agent-builder/runtime";
 
 const registry = new GeneratorRegistry();
 registry.register(subagentGenerator);
@@ -51,15 +51,24 @@ writeGeneratedFiles("/path/to/generated", files);
 使用局部更新：
 
 ```ts
-import { applyPartialUpdate } from "<host-runtime-package>";
+import { applyPartialUpdate } from "@pi-agent-builder/runtime";
 
 const result = applyPartialUpdate("/path/to/generated", files);
 // result.written = 有变化的文件
 // result.skipped = 未变化的文件
 ```
 
+## 快照验证
+
+```bash
+npm run verify:templates
+```
+
+该命令验证 generator 输出与 `templates/generated/` 完全一致。`templates/generated/` 是安装分发时使用的权威来源。
+
 ## 约束
 
 - 生成物不得依赖宿主侧 runtime 包，也不得把它写入生成物的 `package.json`；
 - 用户需要修改时，宿主 agent 重新调用对应 generator；
-- 不要把所有 generator 都默认执行，只执行用户需求对应的能力。
+- 不要把所有 generator 都默认执行，只执行用户需求对应的能力；
+- 只生成四项目标能力：MCP、Skill、Subagent、Plan Mode；不要生成 sandbox。
