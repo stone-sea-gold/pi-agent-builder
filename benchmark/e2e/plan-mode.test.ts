@@ -125,11 +125,11 @@ test("plan mode blocks dangerous bash and tracks DONE markers", async () => {
     },
   } as any;
 
-  await commands.get("plan").handler([], ctx);
+  await commands.get("plan")!.handler([], ctx);
   assert.ok(!activeTools.includes("write"));
   assert.ok(!activeTools.includes("edit"));
 
-  const toolCall = handlers.get("tool_call")[0];
+  const toolCall = handlers.get("tool_call")![0];
   const blocked = await toolCall(
     { toolName: "bash", input: { command: "rm -rf /tmp/x" } },
     ctx,
@@ -142,7 +142,7 @@ test("plan mode blocks dangerous bash and tracks DONE markers", async () => {
   );
   assert.equal(allowed, undefined);
 
-  const messageEnd = handlers.get("message_end")[0];
+  const messageEnd = handlers.get("message_end")![0];
   await messageEnd(
     {
       message: {
@@ -161,7 +161,7 @@ test("plan mode blocks dangerous bash and tracks DONE markers", async () => {
     },
     ctx,
   );
-  await commands.get("todos").handler([], ctx);
+  await commands.get("todos")!.handler([], ctx);
   assert.ok(
     notifications.some((message) => message.includes("[x] 1.")),
     notifications.join("\n"),
