@@ -28,7 +28,9 @@
     "test:e2e:mcp-stdio": "tsx --test benchmark/e2e/mcp-stdio.test.ts",
     "test:e2e:mcp-http": "tsx --test benchmark/e2e/mcp-http.test.ts",
     "test:e2e": "tsx benchmark/e2e/run-e2e.ts",
-    "verify:templates": "tsx --test runtime/tests/templates.test.ts"
+    "verify:templates": "tsx --test runtime/tests/templates.test.ts",
+    "generate:benchmark-outputs": "tsx scripts/generate-benchmark-outputs.ts",
+    "backfill:outputs": "tsx scripts/backfill-existing-outputs.ts"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "0.84.1",
