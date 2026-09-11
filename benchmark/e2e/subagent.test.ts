@@ -15,9 +15,14 @@ function fakePi() {
   } as any;
 }
 
+const skipModel =
+  process.env.E2E_SKIP_MODEL === "1"
+    ? "E2E_SKIP_MODEL=1"
+    : false;
+
 test(
   "run_subagent completes a real DeepSeek task",
-  { timeout: 180000 },
+  { timeout: 180000, skip: skipModel },
   async () => {
     const dir = mkdtempSync(join(tmpdir(), "pi-subagent-e2e-"));
     try {

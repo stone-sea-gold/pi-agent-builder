@@ -108,7 +108,12 @@ export function truncateText(
 ): { text: string; truncated: boolean } {
   const bytes = Buffer.byteLength(text, "utf-8");
   if (bytes <= maxBytes) return { text, truncated: false };
-  const sliced = text.slice(0, maxBytes);
+  let sliced = Buffer.from(text, "utf-8")
+    .subarray(0, maxBytes)
+    .toString("utf-8");
+  while (Buffer.byteLength(sliced, "utf-8") > maxBytes) {
+    sliced = sliced.slice(0, -1);
+  }
   return {
     text: `${sliced}\n\n[Output truncated at ${maxBytes} bytes]`,
     truncated: true,

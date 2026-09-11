@@ -13,7 +13,7 @@
 |---|---|---|
 | `subagentGenerator` | `capability.subagent` | `extensions/subagent.ts`、`extensions/subagent-core.ts`、`agents/` |
 | `mcpGenerator` | `capability.mcp` | `extensions/mcp.ts`、`extensions/mcp-core.ts`、`mcp.example.json` |
-| `skillsGenerator` | `capability.skills` | `skills/README.md`、`skills/_example/SKILL.md` |
+| `skillsGenerator` | `capability.skills` | `skills/README.md`、`skills/_example/SKILL.md`；宿主还需合并 `pi.skills` 并参考 `INTEGRATION.md` |
 | `planModeGenerator` | `capability.plan-mode` | `extensions/plan-mode.ts`、`extensions/plan-mode-core.ts` |
 
 ## 调用方式
@@ -38,9 +38,6 @@ registry.register(skillsGenerator);
 const files = await registry.generate("capability.mcp", {
   agentName: "my-agent",
   outputDir: "/path/to/generated",
-}, {
-  testMode: true,
-  servers: [],
 });
 
 writeGeneratedFiles("/path/to/generated", files);
@@ -64,7 +61,7 @@ const result = applyPartialUpdate("/path/to/generated", files);
 npm run verify:templates
 ```
 
-该命令验证 generator 输出与 `templates/generated/` 完全一致。`templates/generated/` 是安装分发时使用的权威来源。
+该命令验证每个 generator 输出的能力文件与 `templates/generated/<capability>/` 中列出的文件子集一致。`templates/generated/` 是安装分发时使用的权威来源。
 
 ## 约束
 

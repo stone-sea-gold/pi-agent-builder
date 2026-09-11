@@ -100,8 +100,17 @@ const piVersion = (() => {
   }
 })();
 
+const commit = (() => {
+  try {
+    return execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
+  } catch {
+    return "unknown";
+  }
+})();
+
 const summary = {
   generatedAt: new Date().toISOString(),
+  commit,
   piVersion,
   taskCount: total,
   outputsPresent,

@@ -32,6 +32,10 @@ test("pi discovers native skill via pi.skills fragment", async () => {
     pi?: { skills?: string[] };
   };
   const skillDirs = fragment.pi?.skills ?? ["./skills"];
+  assert.ok(
+    skillDirs.includes("./skills"),
+    `expected fragment to contain "./skills", got ${JSON.stringify(skillDirs)}`,
+  );
   const adaptedSkillDirs = skillDirs.map((dir) =>
     dir === "./skills" ? `./${customSkills}` : dir,
   );
